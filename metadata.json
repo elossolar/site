@@ -1,0 +1,8 @@
+{
+  "name": "Associação Elos Solar — Simulador de Economia Copel GD II",
+  "description": "Site oficial e simulador de economia em geração compartilhada de energia solar na área da Copel PR (Mandaguaçu e Maringá), conforme a Lei 14.300/2022.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

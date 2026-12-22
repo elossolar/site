@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Associação Elos Solar — Simulador de Economia Copel GD II</title>
+  <meta name="description" content="Site oficial e simulador de economia em geração compartilhada de energia solar na área da Copel PR (Mandaguaçu e Maringá), conforme a Lei 14.300/2022." />
+  <meta property="og:title" content="Associação Elos Solar — Simulador de Economia Copel GD II" />
+  <meta property="og:description" content="Economize na fatura da Copel por meio de geração compartilhada em usina solar própria, sem instalar placas nem fazer obras. Atendimento em Mandaguaçu e Maringá." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#194726" />
+  <link rel="icon" type="image/png" href="/assets/aistudio/Gemini_Generated_Image_2769c619610c84c1_53d209f7.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono (numerais tabulares) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creme: '#FAF8F2',
+            borda: '#E7E2D5',
+            floresta: '#194726',
+            'floresta-escuro': '#12351C',
+            folha: '#43A047',
+            'folha-escuro': '#2E7D32',
+            solar: '#F5A623',
+            campo: '#D97706',
+            'campo-hover': '#B45309'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons & Chart.js via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #FAF8F2;
+      color: #1F2933;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slider acessível e customizado na paleta Elos Solar */
+    input[type="range"].elos-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #E7E2D5;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].elos-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #D97706;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(25, 71, 38, 0.25);
+      transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+    }
+
+    input[type="range"].elos-range::-webkit-slider-thumb:hover {
+      background: #B45309;
+      transform: scale(1.08);
+    }
+
+    input[type="range"].elos-range::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #D97706;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(25, 71, 38, 0.25);
+      transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+    }
+
+    input[type="range"].elos-range:focus-visible::-webkit-slider-thumb {
+      box-shadow: 0 0 0 3px #194726;
+    }
+
+    /* Foco visível universal WCAG AA */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #194726;
+      outline-offset: 2px;
+    }
+
+    /* Respeito a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="topo" class="bg-creme text-[#1F2933] selection:bg-[#F5A623]/30 selection:text-floresta">
+  <!-- Link de acessibilidade para navegação por teclado -->
+  <a
+    href="#conteudo-principal"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-floresta focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <!-- ==================== HEADER FIXO LIMPO ==================== -->
+  <header class="sticky top-0 z-40 h-[72px] bg-creme/95 backdrop-blur border-b border-borda">
+    <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6 lg:gap-8">
+      <!-- Zona 1: Logotipo oficial com fallback automático SVG -->
+      <!-- [MOCK-BIND: integracao.logoUrl] -->
+      <a href="#topo" class="inline-flex items-center shrink-0 focus-visible:rounded-lg" aria-label="Associação Elos Solar — Início">
+        <span class="h-14 overflow-hidden inline-flex items-center">
+          <img
+            src="/assets/aistudio/Gemini_Generated_Image_2769c619610c84c1_53d209f7.png"
+            alt="Associação Elos Solar"
+            referrerpolicy="no-referrer"
+            class="h-16 w-auto object-contain mix-blend-multiply scale-[1.22] -translate-y-[1px]"
+            onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden'); this.parentElement.nextElementSibling.classList.add('inline-flex');"
+          />
+        </span>
+        <span class="hidden items-center gap-2.5">
+          <svg width="38" height="24" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect x="2.5" y="4.5" width="23" height="19" rx="9.5" stroke="#43A047" stroke-width="3.6" />
+            <rect x="18.5" y="4.5" width="23" height="19" rx="9.5" stroke="#D97706" stroke-width="3.6" />
+            <path d="M18.5 14C18.5 8.75329 22.7533 4.5 28 4.5H30" stroke="#D97706" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M25.5 14C25.5 19.2467 21.2467 23.5 16 23.5H14" stroke="#43A047" stroke-width="3.6" stroke-linecap="round" />
+          </svg>
+          <span class="font-extrabold tracking-tight text-sm sm:text-base text-floresta whitespace-nowrap">
+            ELOS SOLAR <span class="font-semibold text-campo">ASSOCIAÇÃO</span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Zona 2: Links de navegação limpos (1 linha) -->
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#374151]">
+        <a href="#simulador" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Simulador</a>
+        <a href="#faixas" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Faixas de Desconto</a>
+        <a href="#como-funciona" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Como Funciona</a>
+        <a href="#contato" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Contato</a>
+      </nav>
+
+      <!-- Zona 3: Ação principal + botão de menu mobile -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="#simulador"
+          id="header-cta-simular"
+          class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-lg bg-campo hover:bg-campo-hover text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+        >
+          Simular Economia
+        </a>
+        <button
+          type="button"
+          id="btn-menu-mobile"
+          aria-expanded="false"
+          aria-controls="menu-mobile-painel"
+          aria-label="Abrir menu de navegação"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-borda bg-white text-floresta hover:bg-[#F3EFE4] transition-colors"
+        >
+          <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menu-mobile-painel" class="hidden md:hidden bg-white border-b border-borda px-4 py-3 shadow-sm">
+      <nav aria-label="Navegação móvel" class="flex flex-col gap-1">
+        <a href="#simulador" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Simulador</a>
+        <a href="#faixas" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Faixas de Desconto</a>
+        <a href="#como-funciona" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Como Funciona</a>
+        <a href="#contato" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- ==================== 1. HERO INSTITUCIONAL ==================== -->
+    <section class="pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-borda">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <!-- Coluna Esquerda: Proposta de Valor -->
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <!-- [MOCK-BIND: institucional.heroKicker] -->
+            <p id="bind-hero-kicker" class="text-xs sm:text-sm font-semibold text-floresta/80 tracking-wide mb-4"></p>
+
+            <!-- [MOCK-BIND: institucional.heroTitulo] -->
+            <h1 id="bind-hero-titulo" class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-floresta leading-[1.12] tracking-tight mb-5"></h1>
+
+            <!-- [MOCK-BIND: institucional.heroSubtitulo] -->
+            <p id="bind-hero-subtitulo" class="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-2xl mb-8"></p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#simulador"
+                id="hero-cta-principal"
+                class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-campo hover:bg-campo-hover text-white font-semibold text-base transition-colors whitespace-nowrap"
+              >
+                <!-- [MOCK-BIND: institucional.heroCtaTexto] -->
+                <span id="bind-hero-cta"></span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+              <a
+                href="#faixas"
+                class="inline-flex items-center justify-center min-h-[48px] px-4 py-3 text-sm sm:text-base font-semibold text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap"
+              >
+                Consultar faixas de desconto
+              </a>
+            </div>
+
+            <!-- [MOCK-BIND: institucional.heroNotaRegulatoria] -->
+            <p id="bind-hero-nota" class="mt-6 text-xs sm:text-sm text-[#5C6670]"></p>
+          </div>
+
+          <!-- Coluna Direita: Cartão Editorial de Referência GD II (alimentado por MOCK_DATA) -->
+          <div class="lg:col-span-5 flex">
+            <div class="w-full bg-white border border-borda rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 pb-4 border-b border-borda">
+                  <span class="text-xs font-semibold text-floresta/75">Exemplo de Referência · Copel PR</span>
+                  <span class="text-xs font-semibold text-[#2E7D32]">Lei 14.300/2022</span>
+                </div>
+
+                <div class="mt-6">
+                  <p class="text-sm text-[#5C6670]">Para um consumo médio de <strong id="hero-ref-consumo" class="text-floresta font-mono tabular-nums">1.500 kWh/mês</strong></p>
+                  <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-floresta font-mono tabular-nums tracking-tight" id="hero-ref-economia-ano">R$ 0,00</p>
+                  <p class="mt-1 text-sm font-medium text-[#2E7D32]">de economia estimada em 12 meses</p>
+                </div>
+
+                <dl class="mt-6 pt-5 border-t border-borda space-y-3 text-sm">
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-[#5C6670]">Desconto na compensação</dt>
+                    <dd id="hero-ref-desconto-kwh" class="font-semibold text-floresta font-mono tabular-nums">R$ 0,15 / kWh</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-[#5C6670]">Redução sobre a fatura total</dt>
+                    <dd id="hero-ref-pct-fatura" class="font-semibold text-[#2E7D32] font-mono tabular-nums">0,0%</dd>
+                  </div>
+                  <div class="flex items-center justify-between gap-4">
+                    <dt class="text-[#5C6670]">Investimento em obras ou placas</dt>
+                    <dd class="font-semibold text-floresta font-mono tabular-nums">R$ 0,00</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-borda flex items-center justify-between text-xs text-[#5C6670]">
+                <span>Cálculo transparente com Fio B 2026</span>
+                <a href="#simulador" class="font-semibold text-campo hover:text-campo-hover whitespace-nowrap">Personalizar →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Os 3 Pilares Institucionais da Marca -->
+        <!-- [MOCK-BIND: pilares] -->
+        <div id="bind-pilares" class="mt-12 sm:mt-16 pt-10 border-t border-borda grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TABELA TRANSPARENTE DE FAIXAS DE DESCONTO ==================== -->
+    <section id="faixas" class="py-14 sm:py-20 border-b border-borda scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8 sm:mb-10">
+          <!-- [MOCK-BIND: institucional.secaoFaixasTitulo] -->
+          <h2 id="bind-faixas-titulo" class="text-2xl sm:text-3xl font-bold text-floresta tracking-tight"></h2>
+          <!-- [MOCK-BIND: institucional.secaoFaixasSubtitulo] -->
+          <p id="bind-faixas-subtitulo" class="mt-3 text-base text-[#4B5563] leading-relaxed"></p>
+        </div>
+
+        <div class="bg-white border border-borda rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-floresta text-white text-xs sm:text-sm font-semibold">
+                  <th scope="col" class="py-4 px-5">Faixa Associativa</th>
+                  <th scope="col" class="py-4 px-5">Consumo Mensal (kWh)</th>
+                  <th scope="col" class="py-4 px-5 text-right">Desconto (R$/kWh)</th>
+                  <th scope="col" class="py-4 px-5 text-right">% sobre Tarifa Cheia Copel</th>
+                  <th scope="col" class="py-4 px-5 text-right">% sobre Crédito GD II</th>
+                </tr>
+              </thead>
+              <!-- [MOCK-BIND: faixasDesconto] -->
+              <tbody id="bind-tabela-faixas" class="divide-y divide-borda text-sm sm:text-base"></tbody>
+            </table>
+          </div>
+
+          <div class="px-5 py-4 bg-[#FAF8F2]/70 border-t border-borda flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-[#4B5563]">
+            <!-- [MOCK-BIND: institucional.secaoFaixasNota] -->
+            <p id="bind-faixas-nota"></p>
+            <p id="faixas-referencia-tarifa" class="font-mono tabular-nums text-xs text-floresta font-medium whitespace-nowrap"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SEÇÃO PRINCIPAL — SIMULADOR COPEL GD II ==================== -->
+    <section id="simulador" class="py-14 sm:py-20 border-b border-borda scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8 sm:mb-10">
+          <!-- [MOCK-BIND: institucional.secaoSimuladorTitulo] -->
+          <h2 id="bind-simulador-titulo" class="text-2xl sm:text-3xl font-bold text-floresta tracking-tight"></h2>
+          <!-- [MOCK-BIND: institucional.secaoSimuladorSubtitulo] -->
+          <p id="bind-simulador-subtitulo" class="mt-3 text-base text-[#4B5563] leading-relaxed"></p>
+        </div>
+
+        <!-- PASSO 1: Gate leve de acesso por e-mail -->
+        <div id="simulador-gate" class="bg-white border border-borda rounded-2xl p-6 sm:p-10 max-w-2xl">
+          <div class="flex items-start gap-4 mb-6">
+            <div class="w-11 h-11 rounded-xl bg-[#FAF8F2] border border-borda flex items-center justify-center shrink-0 text-floresta">
+              <i data-lucide="calculator" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div>
+              <!-- [MOCK-BIND: institucional.gateTitulo] -->
+              <h3 id="bind-gate-titulo" class="text-lg sm:text-xl font-bold text-floresta"></h3>
+              <!-- [MOCK-BIND: institucional.gateSubtitulo] -->
+              <p id="bind-gate-subtitulo" class="mt-1.5 text-sm sm:text-base text-[#4B5563] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <form id="form-gate-email" novalidate class="space-y-4">
+            <div>
+              <label for="gate-email-input" class="block text-sm font-semibold text-floresta mb-1.5">
+                Seu melhor e-mail <span class="text-campo" aria-hidden="true">*</span>
+              </label>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="email"
+                  id="gate-email-input"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="nome@exemplo.com.br"
+                  aria-describedby="gate-email-erro gate-email-ajuda"
+                  class="flex-1 min-h-[48px] px-4 py-3 rounded-xl border border-[#D4CEBE] bg-white text-base text-[#1F2933] placeholder:text-[#8A949E] focus:border-floresta transition-colors"
+                />
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-campo hover:bg-campo-hover text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shrink-0"
+                >
+                  <!-- [MOCK-BIND: institucional.gateBotao] -->
+                  <span id="bind-gate-botao"></span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p id="gate-email-erro" role="alert" class="hidden mt-2 text-sm font-medium text-[#B91C1C]"></p>
+              <p id="gate-email-ajuda" class="mt-2.5 text-xs text-[#5C6670]">
+                Uso exclusivo para liberar o simulador e pré-preencher seu contato caso deseje falar com a associação.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- PASSO 2: Simulador Interativo Copel GD II (desbloqueado após e-mail) -->
+        <div id="simulador-conteudo" class="hidden space-y-8" aria-live="polite">
+          <!-- Faixa informativa discreta do e-mail liberado -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-borda text-sm text-[#4B5563]">
+            <span>Estimador liberado para <strong id="simulador-email-ativo" class="text-floresta font-semibold"></strong></span>
+            <span class="text-xs text-[#5C6670]">Cálculo atualizado automaticamente em tempo real</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- COLUNA ESQUERDA: Controles Guiados da Fatura Copel -->
+            <div class="lg:col-span-5 bg-white border border-borda rounded-2xl p-6 sm:p-7 space-y-6">
+              <div>
+                <h3 class="text-lg font-bold text-floresta">Dados da sua fatura Copel</h3>
+                <p class="mt-1 text-sm text-[#5C6670]">Ajuste os campos abaixo conforme sua conta de energia mais recente.</p>
+              </div>
+
+              <!-- Campo 1: Cidade -->
+              <div>
+                <label for="sim-cidade" class="block text-sm font-semibold text-floresta mb-1.5">
+                  Cidade da unidade consumidora
+                </label>
+                <!-- [MOCK-BIND: cidadesAtendidas] -->
+                <select
+                  id="sim-cidade"
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4CEBE] bg-white text-sm sm:text-base text-[#1F2933] focus:border-floresta transition-colors"
+                ></select>
+                <p class="mt-1.5 text-xs text-[#5C6670]">
+                  Onde olhar na sua fatura Copel: endereço da unidade consumidora no cabeçalho.
+                </p>
+              </div>
+
+              <!-- Campo 2: Tipo de Ligação (Custo de Disponibilidade) -->
+              <fieldset>
+                <legend class="block text-sm font-semibold text-floresta mb-2">
+                  Tipo de ligação (custo de disponibilidade)
+                </legend>
+                <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Tipo de ligação Copel">
+                  <button
+                    type="button"
+                    data-ligacao="monofasico"
+                    role="radio"
+                    aria-checked="false"
+                    class="btn-ligacao min-h-[54px] px-2 py-2 rounded-xl border border-borda bg-creme/60 text-center transition-colors"
+                  >
+                    <span class="block text-xs sm:text-sm font-semibold">Monofásico</span>
+                    <span class="block text-[11px] font-mono tabular-nums opacity-80">30 kWh</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-ligacao="bifasico"
+                    role="radio"
+                    aria-checked="true"
+                    class="btn-ligacao min-h-[54px] px-2 py-2 rounded-xl border border-floresta bg-floresta text-white text-center transition-colors"
+                  >
+                    <span class="block text-xs sm:text-sm font-semibold">Bifásico</span>
+                    <span class="block text-[11px] font-mono tabular-nums opacity-90">50 kWh</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-ligacao="trifasico"
+                    role="radio"
+                    aria-checked="false"
+                    class="btn-ligacao min-h-[54px] px-2 py-2 rounded-xl border border-borda bg-creme/60 text-center transition-colors"
+                  >
+                    <span class="block text-xs sm:text-sm font-semibold">Trifásico</span>
+                    <span class="block text-[11px] font-mono tabular-nums opacity-80">100 kWh</span>
+                  </button>
+                </div>
+                <p class="mt-1.5 text-xs text-[#5C6670]">
+                  Onde olhar na sua fatura Copel: quadro "Dados da Unidade / Classificação" (Monofásico, Bifásico ou Trifásico).
+                </p>
+              </fieldset>
+
+              <!-- Campo 3: Consumo Médio Mensal (kWh) + Slider Sincronizado -->
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-2">
+                  <label for="sim-consumo-input" class="text-sm font-semibold text-floresta">
+                    Consumo médio mensal (kWh)
+                  </label>
+                  <div class="relative w-32">
+                    <input
+                      type="number"
+                      id="sim-consumo-input"
+                      min="100"
+                      max="50000"
+                      step="10"
+                      value="1500"
+                      aria-label="Consumo médio mensal em kWh"
+                      class="w-full min-h-[42px] pl-3 pr-11 py-1.5 rounded-lg border border-[#D4CEBE] bg-white text-right font-mono tabular-nums font-semibold text-floresta focus:border-floresta"
+                    />
+                    <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#5C6670]">kWh</span>
+                  </div>
+                </div>
+
+                <input
+                  type="range"
+                  id="sim-consumo-slider"
+                  min="200"
+                  max="8000"
+                  step="10"
+                  value="1500"
+                  aria-label="Ajustar consumo médio mensal em kWh"
+                  class="elos-range mt-1"
+                />
+                <div class="mt-1.5 flex items-center justify-between text-[11px] font-mono tabular-nums text-[#5C6670]">
+                  <span>200</span>
+                  <span>500</span>
+                  <span>3.000</span>
+                  <span>5.000</span>
+                  <span>8.000 kWh</span>
+                </div>
+                <p class="mt-2 text-xs text-[#5C6670]">
+                  Onde olhar na sua fatura Copel: "Consumo Faturado (kWh)" ou a média do gráfico de histórico dos últimos 12 meses.
+                </p>
+              </div>
+
+              <!-- Campo 4: COSIP (Iluminação Pública) -->
+              <div>
+                <label for="sim-cosip" class="block text-sm font-semibold text-floresta mb-1.5">
+                  Iluminação Pública — COSIP (R$)
+                </label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-[#5C6670]">R$</span>
+                  <input
+                    type="number"
+                    id="sim-cosip"
+                    min="0"
+                    max="5000"
+                    step="0.01"
+                    value="36.61"
+                    class="w-full min-h-[46px] pl-10 pr-4 py-2.5 rounded-xl border border-[#D4CEBE] bg-white font-mono tabular-nums text-base text-[#1F2933] focus:border-floresta"
+                  />
+                </div>
+                <p class="mt-1.5 text-xs text-[#5C6670]">
+                  Onde olhar na sua fatura Copel: item "Contrib. Ilum. Pública — Município" na tabela de valores faturados.
+                </p>
+              </div>
+
+              <!-- Detalhes Técnicos Transparentes (Recolhível) -->
+              <details class="pt-4 border-t border-borda text-xs text-[#4B5563]">
+                <summary class="cursor-pointer font-semibold text-floresta select-none hover:underline underline-offset-2">
+                  Ver parâmetros tarifários Copel GD II aplicados
+                </summary>
+                <dl class="mt-3 space-y-2 pt-2">
+                  <div class="flex justify-between gap-2">
+                    <dt>Tarifa cheia Copel estimada</dt>
+                    <dd id="param-tarifa-cheia" class="font-mono tabular-nums font-semibold text-floresta">R$ 0,0000 / kWh</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt>Crédito líquido GD II (após Fio B)</dt>
+                    <dd id="param-credito-gd2" class="font-mono tabular-nums font-semibold text-floresta">R$ 0,0000 / kWh</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt>Fração Fio B (Lei 14.300 · 2026)</dt>
+                    <dd id="param-fio-b" class="font-mono tabular-nums font-semibold text-floresta">60%</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt>Reajuste anual projetado (Ano 2)</dt>
+                    <dd id="param-reajuste" class="font-mono tabular-nums font-semibold text-floresta">8% ao ano</dd>
+                  </div>
+                </dl>
+              </details>
+            </div>
+
+            <!-- COLUNA DIREITA: Resultados, Projeções, Transparência e Gráfico -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Aviso amigável para consumo < 500 kWh -->
+              <div id="alerta-minimo" role="status" class="hidden bg-[#FFFBF2] border border-[#F5A623] rounded-2xl p-5">
+                <div class="flex items-start gap-3.5">
+                  <i data-lucide="alert-circle" class="w-5 h-5 text-campo shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <div class="space-y-2">
+                    <h4 class="text-sm sm:text-base font-bold text-floresta">Consumo abaixo do mínimo atual (500 kWh/mês)</h4>
+                    <p class="text-sm text-[#4B5563] leading-relaxed">
+                      As faixas de desconto atuais da Associação Elos Solar iniciam a partir de <strong>500 kWh/mês</strong>. Mesmo assim, você pode nos enviar uma mensagem logo abaixo para avaliação futura ou cadastro de interesse em novas cotas.
+                    </p>
+                    <a href="#contato" class="inline-flex items-center gap-1.5 text-sm font-semibold text-campo hover:text-campo-hover">
+                      Enviar mensagem para avaliação futura
+                      <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Faixa Aplicada + Indicadores Percentuais -->
+              <div class="bg-floresta text-white rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-medium text-white/75">Enquadramento na Tabela Elos Solar</p>
+                    <h3 id="res-faixa-nome" class="mt-1 text-lg sm:text-xl font-bold tracking-tight">Faixa 2 (1.001 a 3.000 kWh)</h3>
+                  </div>
+                  <div class="sm:text-right">
+                    <p class="text-xs font-medium text-white/75">Desconto aplicado por kWh compensável</p>
+                    <p id="res-desconto-kwh" class="mt-0.5 text-2xl font-extrabold text-solar font-mono tabular-nums">R$ 0,15 / kWh</p>
+                  </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/90">
+                  <span>
+                    Desconto sobre a tarifa cheia Copel:
+                    <strong id="res-pct-tarifa" class="font-mono tabular-nums text-white ml-1">0,0%</strong>
+                  </span>
+                  <span aria-hidden="true" class="hidden sm:inline text-white/30">·</span>
+                  <span>
+                    Economia real na fatura total:
+                    <strong id="res-pct-fatura" class="font-mono tabular-nums text-[#86EFAC] ml-1">0,0%</strong>
+                  </span>
+                </div>
+              </div>
+
+              <!-- 4 Cards de Destaque: Economia Acumulada -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white border border-borda rounded-xl p-4">
+                  <p class="text-xs font-medium text-[#5C6670]">Economia em 1 Mês</p>
+                  <p id="res-eco-1m" class="mt-2 text-lg sm:text-xl font-extrabold text-floresta font-mono tabular-nums">R$ 0,00</p>
+                </div>
+                <div class="bg-white border border-borda rounded-xl p-4">
+                  <p class="text-xs font-medium text-[#5C6670]">Economia em 6 Meses</p>
+                  <p id="res-eco-6m" class="mt-2 text-lg sm:text-xl font-extrabold text-floresta font-mono tabular-nums">R$ 0,00</p>
+                </div>
+                <div class="bg-white border border-borda rounded-xl p-4">
+                  <p class="text-xs font-medium text-[#5C6670]">Economia em 1 Ano</p>
+                  <p id="res-eco-1a" class="mt-2 text-lg sm:text-xl font-extrabold text-[#2E7D32] font-mono tabular-nums">R$ 0,00</p>
+                </div>
+                <div class="bg-white border border-folha/50 rounded-xl p-4">
+                  <p class="text-xs font-medium text-[#2E7D32]">Economia em 2 Anos*</p>
+                  <p id="res-eco-2a" class="mt-2 text-lg sm:text-xl font-extrabold text-[#2E7D32] font-mono tabular-nums">R$ 0,00</p>
+                </div>
+              </div>
+
+              <!-- Card de Transparência Mensal -->
+              <div class="bg-white border border-borda rounded-2xl p-6">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+                  <h4 class="text-base sm:text-lg font-bold text-floresta">Transparência Mensal: Como fica sua conta</h4>
+                  <span id="res-energia-compensavel" class="text-xs text-[#5C6670] font-mono tabular-nums"></span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <!-- Cenário Atual -->
+                  <div class="pb-5 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-borda flex flex-col justify-between">
+                    <div>
+                      <p class="text-xs font-semibold text-[#5C6670]">Cenário Atual (Sem Elos Solar)</p>
+                      <p class="mt-1 text-sm text-[#4B5563]">Fatura integral na Copel (energia + COSIP)</p>
+                      <p id="res-conta-atual" class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#374151] font-mono tabular-nums">R$ 0,00</p>
+                    </div>
+                    <p class="mt-4 text-xs text-[#5C6670]">
+                      Inclui impostos vigentes (ICMS e PIS/COFINS) e Iluminação Pública (COSIP).
+                    </p>
+                  </div>
+
+                  <!-- Cenário Com Elos Solar -->
+                  <div class="space-y-2.5 text-sm">
+                    <p class="text-xs font-semibold text-[#2E7D32]">Com a Associação Elos Solar</p>
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="text-[#4B5563]">Nova fatura residual Copel</span>
+                      <span id="res-residual-copel" class="font-mono tabular-nums font-semibold text-[#1F2933]">R$ 0,00</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="text-[#4B5563]">+ Cota associativa Elos Solar</span>
+                      <span id="res-cota-elos" class="font-mono tabular-nums font-semibold text-[#1F2933]">R$ 0,00</span>
+                    </div>
+                    <div id="row-taxa-aparte" class="hidden flex items-center justify-between gap-3">
+                      <span class="text-[#4B5563]">+ Taxa administrativa associativa</span>
+                      <span id="res-taxa-aparte" class="font-mono tabular-nums font-semibold text-[#1F2933]">R$ 0,00</span>
+                    </div>
+                    <div class="pt-3 mt-2 border-t border-borda flex items-center justify-between gap-3">
+                      <span class="font-bold text-floresta">= Novo total mensal</span>
+                      <span id="res-total-elos" class="text-lg font-extrabold text-floresta font-mono tabular-nums">R$ 0,00</span>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between gap-3 text-[#2E7D32]">
+                      <span class="font-semibold">Economia líquida no mês</span>
+                      <span id="res-economia-mensal-linha" class="font-mono tabular-nums font-bold">R$ 0,00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Gráfico de Barras Agrupadas (Chart.js) -->
+              <div class="bg-white border border-borda rounded-2xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                  <div>
+                    <h4 class="text-base sm:text-lg font-bold text-floresta">Comparativo de Gastos Acumulados</h4>
+                    <p class="text-xs text-[#5C6670]">Sem Elos Solar vs. Com Elos Solar (*projeção de 2 anos considera reajuste tarifário estimado de 8% no 2º ano).</p>
+                  </div>
+                </div>
+                <div class="relative h-[280px] sm:h-[320px] w-full">
+                  <canvas id="grafico-economia" aria-label="Gráfico comparativo de gastos acumulados sem e com a Elos Solar"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FORMULÁRIO DE MENSAGEM DIRETA (CONVERSÃO) ==================== -->
+    <section id="contato" class="py-14 sm:py-20 border-b border-borda scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Coluna de Chamada e Canal Direto -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- [MOCK-BIND: institucional.secaoContatoTitulo] -->
+            <h2 id="bind-contato-titulo" class="text-2xl sm:text-3xl font-bold text-floresta tracking-tight"></h2>
+            <!-- [MOCK-BIND: institucional.secaoContatoSubtitulo] -->
+            <p id="bind-contato-subtitulo" class="text-base text-[#4B5563] leading-relaxed"></p>
+
+            <div class="pt-4 border-t border-borda space-y-3 text-sm text-[#4B5563]">
+              <div class="flex items-center gap-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-floresta shrink-0" aria-hidden="true"></i>
+                <!-- [MOCK-BIND: institucional.areaAtendimento] -->
+                <span id="bind-contato-area"></span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="mail" class="w-4 h-4 text-floresta shrink-0" aria-hidden="true"></i>
+                <!-- [MOCK-BIND: integracao.emailContato] -->
+                <a id="bind-contato-email-link" href="mailto:associacaoelossolar@gmail.com" class="font-semibold text-floresta hover:underline underline-offset-4"></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna do Formulário -->
+          <div class="lg:col-span-7 bg-white border border-borda rounded-2xl p-6 sm:p-8">
+            <form id="form-contato" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contato-nome" class="block text-sm font-semibold text-floresta mb-1.5">
+                    Nome completo <span class="text-campo" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="contato-nome"
+                    name="nome"
+                    required
+                    autocomplete="name"
+                    placeholder="Seu nome completo"
+                    class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4CEBE] bg-white text-sm sm:text-base text-[#1F2933] placeholder:text-[#8A949E] focus:border-floresta"
+                  />
+                </div>
+                <div>
+                  <label for="contato-telefone" class="block text-sm font-semibold text-floresta mb-1.5">
+                    Telefone / WhatsApp <span class="text-campo" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="contato-telefone"
+                    name="telefone"
+                    required
+                    autocomplete="tel"
+                    placeholder="(44) 99999-9999"
+                    class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4CEBE] bg-white text-sm sm:text-base text-[#1F2933] placeholder:text-[#8A949E] focus:border-floresta"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="contato-email" class="block text-sm font-semibold text-floresta mb-1.5">
+                  E-mail <span class="text-campo" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="contato-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="nome@exemplo.com.br"
+                  class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4CEBE] bg-white text-sm sm:text-base text-[#1F2933] placeholder:text-[#8A949E] focus:border-floresta"
+                />
+              </div>
+
+              <div>
+                <label for="contato-mensagem" class="block text-sm font-semibold text-floresta mb-1.5">
+                  Mensagem ou dúvida
+                </label>
+                <textarea
+                  id="contato-mensagem"
+                  name="mensagem"
+                  rows="3"
+                  placeholder="Conte se sua unidade é residencial, rural ou comercial, ou tire suas dúvidas sobre a associação."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#D4CEBE] bg-white text-sm sm:text-base text-[#1F2933] placeholder:text-[#8A949E] focus:border-floresta resize-y"
+                ></textarea>
+              </div>
+
+              <!-- Opção de incluir resumo da simulação -->
+              <div class="pt-1">
+                <label class="inline-flex items-start gap-3 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    id="contato-incluir-resumo"
+                    checked
+                    class="mt-0.5 w-5 h-5 rounded border-[#D4CEBE] text-floresta focus:ring-floresta accent-[#194726]"
+                  />
+                  <span class="text-sm text-[#374151]">
+                    Incluir automaticamente o resumo da minha simulação Copel GD II na mensagem.
+                  </span>
+                </label>
+                <p id="contato-previa-resumo" class="mt-2 ml-8 text-xs text-[#5C6670] font-mono tabular-nums"></p>
+              </div>
+
+              <p id="contato-erro" role="alert" class="hidden text-sm font-medium text-[#B91C1C]"></p>
+
+              <div class="pt-1">
+                <button
+                  type="submit"
+                  id="btn-enviar-contato"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-xl bg-campo hover:bg-campo-hover text-white font-semibold text-base transition-colors"
+                >
+                  <span>Enviar Mensagem à Elos Solar</span>
+                  <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmação Visual + Botão Direto mailto -->
+            <div id="contato-sucesso" role="status" class="hidden mt-6 p-5 rounded-xl bg-[#F2F9F3] border border-folha/40 space-y-3">
+              <div class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#2E7D32] shrink-0 mt-0.5" aria-hidden="true"></i>
+                <div>
+                  <h3 class="text-base font-bold text-floresta" id="contato-sucesso-titulo">Mensagem preparada com sucesso</h3>
+                  <p class="mt-1 text-sm text-[#374151] leading-relaxed" id="contato-sucesso-texto"></p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  id="btn-mailto-direto"
+                  href="mailto:associacaoelossolar@gmail.com"
+                  class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-floresta hover:bg-floresta-escuro text-white text-sm font-semibold transition-colors"
+                >
+                  <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Enviar por e-mail agora</span>
+                </a>
+                <button
+                  type="button"
+                  id="btn-nova-mensagem"
+                  class="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl border border-borda bg-white text-sm font-semibold text-floresta hover:bg-creme transition-colors"
+                >
+                  Editar mensagem
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. COMO FUNCIONA (3 PASSOS) ==================== -->
+    <section id="como-funciona" class="py-14 sm:py-20 border-b border-borda scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <!-- [MOCK-BIND: institucional.secaoComoFuncionaTitulo] -->
+          <h2 id="bind-como-titulo" class="text-2xl sm:text-3xl font-bold text-floresta tracking-tight"></h2>
+          <!-- [MOCK-BIND: institucional.secaoComoFuncionaSubtitulo] -->
+          <p id="bind-como-subtitulo" class="mt-3 text-base text-[#4B5563] leading-relaxed"></p>
+        </div>
+
+        <!-- [MOCK-BIND: comoFunciona] -->
+        <ol id="bind-como-funciona" class="grid grid-cols-1 md:grid-cols-3 gap-6"></ol>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PERGUNTAS FREQUENTES (3 PERGUNTAS EM ACCORDION) ==================== -->
+    <section id="faq" class="py-14 sm:py-20 scroll-mt-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 sm:mb-10">
+          <!-- [MOCK-BIND: institucional.secaoFaqTitulo] -->
+          <h2 id="bind-faq-titulo" class="text-2xl sm:text-3xl font-bold text-floresta tracking-tight"></h2>
+          <!-- [MOCK-BIND: institucional.secaoFaqSubtitulo] -->
+          <p id="bind-faq-subtitulo" class="mt-3 text-base text-[#4B5563] leading-relaxed"></p>
+        </div>
+
+        <!-- [MOCK-BIND: faq] -->
+        <div id="bind-faq-lista" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. RODAPÉ OFICIAL (VERDE FLORESTA) ==================== -->
+  <footer class="bg-floresta text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <!-- Marca e Descrição -->
+        <div class="md:col-span-6 space-y-4">
+          <!-- [MOCK-BIND: integracao.logoUrl] -->
+          <a href="#topo" class="inline-flex items-center focus-visible:outline-white rounded-2xl" aria-label="Voltar ao topo — Associação Elos Solar">
+            <span class="h-16 px-4 rounded-2xl bg-creme border border-white/15 overflow-hidden inline-flex items-center justify-center">
+              <img
+                src="/assets/aistudio/Gemini_Generated_Image_2769c619610c84c1_53d209f7.png"
+                alt="Associação Elos Solar"
+                referrerpolicy="no-referrer"
+                class="h-20 w-auto object-contain mix-blend-multiply scale-[1.18] -translate-y-[1px]"
+                onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden'); this.parentElement.nextElementSibling.classList.add('inline-flex');"
+              />
+            </span>
+            <span class="hidden items-center gap-2.5">
+              <svg width="38" height="24" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+                <rect x="2.5" y="4.5" width="23" height="19" rx="9.5" stroke="#43A047" stroke-width="3.6" />
+                <rect x="18.5" y="4.5" width="23" height="19" rx="9.5" stroke="#D97706" stroke-width="3.6" />
+                <path d="M18.5 14C18.5 8.75329 22.7533 4.5 28 4.5H30" stroke="#D97706" stroke-width="3.6" stroke-linecap="round" />
+                <path d="M25.5 14C25.5 19.2467 21.2467 23.5 16 23.5H14" stroke="#43A047" stroke-width="3.6" stroke-linecap="round" />
+              </svg>
+              <span class="font-extrabold tracking-tight text-base text-white whitespace-nowrap">
+                ELOS SOLAR <span class="font-semibold text-solar">ASSOCIAÇÃO</span>
+              </span>
+            </span>
+          </a>
+          <!-- [MOCK-BIND: institucional.rodapeDescricao] -->
+          <p id="bind-rodape-descricao" class="text-sm text-white/80 leading-relaxed max-w-md"></p>
+        </div>
+
+        <!-- Atendimento e Contato -->
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <h3 class="font-semibold text-white">Atendimento</h3>
+          <!-- [MOCK-BIND: institucional.areaAtendimento] -->
+          <p id="bind-rodape-area" class="text-white/80"></p>
+          <p>
+            <!-- [MOCK-BIND: integracao.emailContato] -->
+            <a id="bind-rodape-email" href="mailto:associacaoelossolar@gmail.com" class="text-solar hover:underline underline-offset-4 font-medium break-all"></a>
+          </p>
+        </div>
+
+        <!-- Navegação Rápida -->
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <h3 class="font-semibold text-white">Navegação</h3>
+          <ul class="space-y-2 text-white/80">
+            <li><a href="#simulador" class="hover:text-white hover:underline underline-offset-4">Simulador Copel GD II</a></li>
+            <li><a href="#faixas" class="hover:text-white hover:underline underline-offset-4">Faixas de Desconto</a></li>
+            <li><a href="#como-funciona" class="hover:text-white hover:underline underline-offset-4">Como Funciona</a></li>
+            <li><a href="#contato" class="hover:text-white hover:underline underline-offset-4">Fale Conosco</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 space-y-3 text-xs text-white/70 leading-relaxed">
+        <!-- [MOCK-BIND: institucional.rodapeAvisoLegal] -->
+        <p id="bind-rodape-legal"></p>
+        <!-- [MOCK-BIND: institucional.rodapeCopyright] -->
+        <p id="bind-rodape-copyright" class="text-white/60"></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPT PRINCIPAL (VANILLA JS) ==================== -->
+  <script>
+    // ==================== [MOCK-DATA-START] ====================
+    const MOCK_DATA = {
+      integracao: {
+        appsScriptUrl: "",
+        emailContato: "associacaoelossolar@gmail.com",
+        logoUrl: "/assets/aistudio/Gemini_Generated_Image_2769c619610c84c1_53d209f7.png"
+      },
+      institucional: {
+        nomeAssociacao: "Associação Elos Solar",
+        areaAtendimento: "Mandaguaçu e Maringá — PR · Área de concessão Copel",
+        heroKicker: "Geração Compartilhada · Área Copel PR · Mandaguaçu e Maringá",
+        heroTitulo: "Reduza sua fatura da Copel com energia solar compartilhada, sem obras nem placas",
+        heroSubtitulo: "A Associação Elos Solar conecta você à compensação de créditos gerados em nossa usina solar própria. Você continua atendido pela Copel, recebe créditos todos os meses e economiza com total transparência.",
+        heroCtaTexto: "Simular minha economia",
+        heroNotaRegulatoria: "Modelo associativo de geração compartilhada regulamentado pela Lei 14.300/2022 (Marco Legal da Geração Distribuída).",
+        secaoFaixasTitulo: "Faixas de desconto transparentes na compensação de créditos",
+        secaoFaixasSubtitulo: "O benefício associativo acompanha a sua faixa de consumo mensal na Copel. Sem letras miúdas: confira o desconto por kWh compensável e o reflexo sobre a tarifa cheia e o crédito GD II.",
+        secaoFaixasNota: "Consumo mínimo atual para adesão às faixas de desconto: 500 kWh/mês.",
+        secaoSimuladorTitulo: "Simulador de Economia — Copel GD II",
+        secaoSimuladorSubtitulo: "Calcule em segundos quanto você pode economizar em 1 mês, 6 meses, 1 ano e 2 anos já considerando a regra real de transição do Fio B (2026) e impostos da Copel PR.",
+        gateTitulo: "Informe seu e-mail para liberar o estimador gratuito",
+        gateSubtitulo: "Em um passo rápido você acessa todos os controles do simulador, vê o detalhamento das duas faturas e acompanha o gráfico de economia.",
+        gateBotao: "Acessar Estimador Gratuito",
+        secaoContatoTitulo: "Gostou da estimativa? Fale com a Elos Solar",
+        secaoContatoSubtitulo: "Envie sua mensagem com o resumo da simulação. Nossa equipe em Mandaguaçu e Maringá analisa sua fatura Copel e orienta o enquadramento da sua cota associativa.",
+        secaoComoFuncionaTitulo: "Como funciona a geração compartilhada na prática",
+        secaoComoFuncionaSubtitulo: "Um processo simples, digital e sem alterações na rede elétrica do seu imóvel.",
+        secaoFaqTitulo: "Perguntas frequentes",
+        secaoFaqSubtitulo: "Respostas diretas sobre a compensação de créditos, faturamento e regras de participação.",
+        rodapeDescricao: "Associação de geração compartilhada de energia solar com usina própria, voltada à transparência e economia acessível para associados na área da Copel PR.",
+        rodapeAvisoLegal: "Aviso legal: Os valores apresentados no simulador são estimativas baseadas nas tarifas vigentes da Copel, tributos estaduais/federais aplicáveis e nas regras de compensação de créditos da Lei 14.300/2022 (GD II). A economia efetiva varia conforme consumo mensal, bandeiras tarifárias, COSIP municipal e eventuais reajustes homologados pela ANEEL.",
+        rodapeCopyright: "© 2026 Associação Elos Solar. Geração compartilhada e compensação de créditos na área da Copel PR."
+      },
+      tarifasCopelGD2: {
+        teSemImpostos: 0.31085,
+        tusdSemImpostos: 0.45717,
+        tusdFioBSemImpostos: 0.25000,
+        icms: 0.19,
+        pisCofins: 0.0685,
+        adicionalBandeira: 0.00,
+        pctFioBAnoAtual: 0.60,
+        icmsIsentoNoCredito: false,
+        reajusteAnual: 0.08,
+        disponibilidade: {
+          monofasico: 30,
+          bifasico: 50,
+          trifasico: 100
+        },
+        taxaAdministrativaKwh: 0.05,
+        modoTaxaAdmin: "embutida",
+        cosipPadrao: 36.61,
+        consumoMinimoKwh: 500,
+        consumoPadraoKwh: 1500
+      },
+      faixasDesconto: [
+        { nome: "Abaixo do mínimo (< 500 kWh)", min: 0, max: 499, descontoKwh: 0.00 },
+        { nome: "Faixa 1 (500 a 1.000 kWh)", min: 500, max: 1000, descontoKwh: 0.12 },
+        { nome: "Faixa 2 (1.001 a 3.000 kWh)", min: 1001, max: 3000, descontoKwh: 0.15 },
+        { nome: "Faixa 3 (3.001 a 5.000 kWh)", min: 3001, max: 5000, descontoKwh: 0.18 },
+        { nome: "Faixa 4 (Acima de 5.000 kWh)", min: 5001, max: 999999, descontoKwh: 0.20 }
+      ],
+      cidadesAtendidas: [
+        "Mandaguaçu",
+        "Maringá",
+        "Outra - Área Copel PR"
+      ],
+      pilares: [
+        {
+          numero: "01",
+          titulo: "União Fraterna",
+          descricao: "Modelo associativo transparente em que os associados compartilham os resultados da geração limpa por meio de cota associativa clara e justa."
+        },
+        {
+          numero: "02",
+          titulo: "Energia Solar",
+          descricao: "Usina fotovoltaica própria operando na modalidade GD II (Lei 14.300/2022), com compensação de créditos mensal direto na sua unidade Copel."
+        },
+        {
+          numero: "03",
+          titulo: "Do Campo",
+          descricao: "Raízes no campo paranaense e atendimento próximo para residências, propriedades rurais e comércios em Mandaguaçu, Maringá e região Copel PR."
+        }
+      ],
+      comoFunciona: [
+        {
+          passo: "1",
+          titulo: "Simule sua conta Copel",
+          descricao: "Informe seu consumo médio mensal, tipo de ligação e COSIP para visualizar a faixa de desconto e a economia estimada de imediato."
+        },
+        {
+          passo: "2",
+          titulo: "Associe-se sem obras ou placas",
+          descricao: "A adesão é feita de forma simples com sua fatura Copel. Não há instalação de equipamentos, reformas no telhado ou troca de medidor."
+        },
+        {
+          passo: "3",
+          titulo: "Receba créditos mensais e economize",
+          descricao: "A energia gerada em nossa usina própria entra como compensação de créditos na sua fatura Copel, reduzindo o total pago todos os meses."
+        }
+      ],
+      faq: [
+        {
+          pergunta: "Preciso instalar placas solares ou fazer obras no meu imóvel?",
+          resposta: "Não. Na geração compartilhada da Associação Elos Solar, toda a energia é produzida em nossa usina solar própria e injetada na rede da Copel. Os créditos são alocados diretamente na sua unidade consumidora, sem obras, sem instalação de placas e sem manutenção para você."
+        },
+        {
+          pergunta: "Como funcionam as duas faturas (Copel + cota associativa)?",
+          resposta: "Você continua recebendo a fatura da Copel, porém com valor reduzido graças à compensação de créditos — restando apenas o custo de disponibilidade, a parcela da TUSD Fio B prevista na Lei 14.300/2022, tributos incidentes e a COSIP. Separadamente, você paga a cota associativa à Elos Solar, já com o desconto aplicado sobre os créditos compensados. A soma das duas é menor do que a sua conta atual."
+        },
+        {
+          pergunta: "Existe fidelidade ou custo de instalação para participar?",
+          resposta: "Não há custo de instalação nem investimento em equipamentos. A participação ocorre mediante termo associativo transparente, com regras claras de entrada e saída e aviso prévio compatível com os prazos operacionais de realocação de créditos junto à Copel."
+        }
+      ]
+    };
+    // ===================== [MOCK-DATA-END] =====================
+
+    // Estado interno da aplicação
+    const appState = {
+      simuladorDesbloqueado: false,
+      emailUsuario: "",
+      cidade: MOCK_DATA.cidadesAtendidas[0],
+      tipoLigacao: "bifasico",
+      consumoKwh: MOCK_DATA.tarifasCopelGD2.consumoPadraoKwh,
+      cosip: MOCK_DATA.tarifasCopelGD2.cosipPadrao,
+      ultimoResultado: null,
+      chartInstance: null
+    };
+
+    // Formatadores PT-BR
+    const fmtMoeda = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const fmtMoeda4 = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      minimumFractionDigits: 4,
+      maximumFractionDigits: 4
+    });
+
+    const fmtInteiro = new Intl.NumberFormat("pt-BR", {
+      maximumFractionDigits: 0
+    });
+
+    const fmtPct = (valor) => `${valor.toFixed(1).replace(".", ",")}%`;
+
+    // ==================== MOTOR DE CÁLCULO COPEL GD II ====================
+    function calcularTarifasBase() {
+      const t = MOCK_DATA.tarifasCopelGD2;
+      const te = Number(t.teSemImpostos);
+      const tusd = Number(t.tusdSemImpostos);
+      const tusdFioB = Number(t.tusdFioBSemImpostos);
+      const icms = Number(t.icms);
+      const pisCofins = Number(t.pisCofins);
+      const adicionalBandeira = Number(t.adicionalBandeira);
+      const pctFioBAnoAtual = Number(t.pctFioBAnoAtual);
+      const icmsIsentoNoCredito = Boolean(t.icmsIsentoNoCredito);
+
+      const tarifaCheia = (te + tusd + adicionalBandeira) / ((1 - icms) * (1 - pisCofins));
+      const creditoBruto = icmsIsentoNoCredito
+        ? tarifaCheia
+        : (te + tusd + adicionalBandeira) / (1 - pisCofins);
+      const custoFioB = (tusdFioB * pctFioBAnoAtual) / (
+        icmsIsentoNoCredito
+          ? ((1 - icms) * (1 - pisCofins))
+          : (1 - pisCofins)
+      );
+      const creditoLiquidoGD2 = Math.max(0, creditoBruto - custoFioB);
+
+      return {
+        tarifaCheia,
+        creditoBruto,
+        custoFioB,
+        creditoLiquidoGD2
+      };
+    }
+
+    function identificarFaixa(consumo) {
+      const faixas = MOCK_DATA.faixasDesconto;
+      for (let i = 0; i < faixas.length; i++) {
+        if (consumo >= faixas[i].min && consumo <= faixas[i].max) {
+          return faixas[i];
+        }
+      }
+      return faixas[faixas.length - 1];
+    }
+
+    function calcularSimulacao(consumoInput, tipoLigacao, cosipInput) {
+      const t = MOCK_DATA.tarifasCopelGD2;
+      const base = calcularTarifasBase();
+
+      const consumo = Math.max(0, Number(consumoInput) || 0);
+      const cosip = Math.max(0, Number(cosipInput) || 0);
+      const custoDisponibilidade = Number(t.disponibilidade[tipoLigacao] ?? t.disponibilidade.bifasico);
+      const energiaCompensavel = Math.max(0, consumo - custoDisponibilidade);
+
+      const faixa = identificarFaixa(consumo);
+      const abaixoMinimo = consumo < (Number(t.consumoMinimoKwh) || 500);
+      const descontoKwh = abaixoMinimo ? 0 : Number(faixa.descontoKwh);
+
+      const contaAtual = consumo * base.tarifaCheia + cosip;
+      const creditoAbatido = abaixoMinimo ? 0 : energiaCompensavel * base.creditoLiquidoGD2;
+      const faturaResidualCopel = contaAtual - creditoAbatido;
+      const cotaElos = abaixoMinimo
+        ? 0
+        : Math.max(0, creditoAbatido - (energiaCompensavel * descontoKwh));
+      const taxaAparte = (!abaixoMinimo && t.modoTaxaAdmin === "aparte")
+        ? (energiaCompensavel * Number(t.taxaAdministrativaKwh))
+        : 0;
+      const totalComElos = faturaResidualCopel + cotaElos + taxaAparte;
+      const economiaMensal = contaAtual - totalComElos;
+      const pctEconomiaFatura = contaAtual > 0 ? (economiaMensal / contaAtual) * 100 : 0;
+      const pctDescontoTarifaCheia = base.tarifaCheia > 0 ? (descontoKwh / base.tarifaCheia) * 100 : 0;
+
+      const reajuste = Number(t.reajusteAnual);
+      const fatorAno2 = 1 + reajuste;
+
+      const projecoes = {
+        semElos: {
+          m1: contaAtual * 1,
+          m6: contaAtual * 6,
+          a1: contaAtual * 12,
+          a2: (contaAtual * 12) + (contaAtual * 12 * fatorAno2)
+        },
+        comElos: {
+          m1: totalComElos * 1,
+          m6: totalComElos * 6,
+          a1: totalComElos * 12,
+          a2: (totalComElos * 12) + (totalComElos * 12 * fatorAno2)
+        },
+        economia: {
+          m1: economiaMensal * 1,
+          m6: economiaMensal * 6,
+          a1: economiaMensal * 12,
+          a2: (economiaMensal * 12) + (economiaMensal * 12 * fatorAno2)
+        }
+      };
+
+      return {
+        consumo,
+        tipoLigacao,
+        custoDisponibilidade,
+        cosip,
+        energiaCompensavel,
+        faixa,
+        abaixoMinimo,
+        descontoKwh,
+        tarifaCheia: base.tarifaCheia,
+        creditoLiquidoGD2: base.creditoLiquidoGD2,
+        contaAtual,
+        creditoAbatido,
+        faturaResidualCopel,
+        cotaElos,
+        taxaAparte,
+        totalComElos,
+        economiaMensal,
+        pctEconomiaFatura,
+        pctDescontoTarifaCheia,
+        projecoes
+      };
+    }
+
+    // ==================== RENDERIZAÇÃO DE CONTEÚDO INSTITUCIONAL ====================
+    function renderizarConteudoInstitucional() {
+      const inst = MOCK_DATA.institucional;
+      const email = MOCK_DATA.integracao.emailContato;
+
+      const textBindings = {
+        "bind-hero-kicker": inst.heroKicker,
+        "bind-hero-titulo": inst.heroTitulo,
+        "bind-hero-subtitulo": inst.heroSubtitulo,
+        "bind-hero-cta": inst.heroCtaTexto,
+        "bind-hero-nota": inst.heroNotaRegulatoria,
+        "bind-faixas-titulo": inst.secaoFaixasTitulo,
+        "bind-faixas-subtitulo": inst.secaoFaixasSubtitulo,
+        "bind-faixas-nota": inst.secaoFaixasNota,
+        "bind-simulador-titulo": inst.secaoSimuladorTitulo,
+        "bind-simulador-subtitulo": inst.secaoSimuladorSubtitulo,
+        "bind-gate-titulo": inst.gateTitulo,
+        "bind-gate-subtitulo": inst.gateSubtitulo,
+        "bind-gate-botao": inst.gateBotao,
+        "bind-contato-titulo": inst.secaoContatoTitulo,
+        "bind-contato-subtitulo": inst.secaoContatoSubtitulo,
+        "bind-contato-area": inst.areaAtendimento,
+        "bind-como-titulo": inst.secaoComoFuncionaTitulo,
+        "bind-como-subtitulo": inst.secaoComoFuncionaSubtitulo,
+        "bind-faq-titulo": inst.secaoFaqTitulo,
+        "bind-faq-subtitulo": inst.secaoFaqSubtitulo,
+        "bind-rodape-descricao": inst.rodapeDescricao,
+        "bind-rodape-area": inst.areaAtendimento,
+        "bind-rodape-legal": inst.rodapeAvisoLegal,
+        "bind-rodape-copyright": inst.rodapeCopyright
+      };
+
+      Object.entries(textBindings).forEach(([id, texto]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = texto;
+      });
+
+      const emailLinks = ["bind-contato-email-link", "bind-rodape-email"];
+      emailLinks.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = email;
+          el.href = `mailto:${email}`;
+        }
+      });
+
+      // Pilares (3 itens)
+      const pilaresEl = document.getElementById("bind-pilares");
+      if (pilaresEl) {
+        pilaresEl.innerHTML = "";
+        MOCK_DATA.pilares.slice(0, 3).forEach((pilar) => {
+          const item = document.createElement("div");
+          item.className = "space-y-2";
+          item.innerHTML = `
+            <p class="text-xs font-mono font-semibold text-campo">${pilar.numero}.</p>
+            <h2 class="text-lg font-bold text-floresta">${pilar.titulo}</h2>
+            <p class="text-sm text-[#4B5563] leading-relaxed">${pilar.descricao}</p>
+          `;
+          pilaresEl.appendChild(item);
+        });
+      }
+
+      // Cidades atendidas no select
+      const cidadeSelect = document.getElementById("sim-cidade");
+      if (cidadeSelect) {
+        cidadeSelect.innerHTML = "";
+        MOCK_DATA.cidadesAtendidas.forEach((cidade) => {
+          const opt = document.createElement("option");
+          opt.value = cidade;
+          opt.textContent = cidade;
+          cidadeSelect.appendChild(opt);
+        });
+        cidadeSelect.value = appState.cidade;
+      }
+
+      // Como funciona (3 passos)
+      const comoEl = document.getElementById("bind-como-funciona");
+      if (comoEl) {
+        comoEl.innerHTML = "";
+        MOCK_DATA.comoFunciona.slice(0, 3).forEach((etapa) => {
+          const li = document.createElement("li");
+          li.className = "bg-white border border-borda rounded-2xl p-6 flex flex-col justify-between";
+          li.innerHTML = `
+            <div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-creme border border-borda font-mono font-bold text-sm text-floresta">${etapa.passo}</span>
+              <h3 class="mt-4 text-lg font-bold text-floresta">${etapa.titulo}</h3>
+              <p class="mt-2 text-sm text-[#4B5563] leading-relaxed">${etapa.descricao}</p>
+            </div>
+          `;
+          comoEl.appendChild(li);
+        });
+      }
+
+      // FAQ (3 perguntas em accordion acessível)
+      const faqEl = document.getElementById("bind-faq-lista");
+      if (faqEl) {
+        faqEl.innerHTML = "";
+        MOCK_DATA.faq.slice(0, 3).forEach((item, idx) => {
+          const wrapper = document.createElement("div");
+          wrapper.className = "bg-white border border-borda rounded-2xl overflow-hidden";
+
+          const btnId = `faq-btn-${idx}`;
+          const panelId = `faq-panel-${idx}`;
+
+          wrapper.innerHTML = `
+            <h3>
+              <button
+                type="button"
+                id="${btnId}"
+                aria-expanded="${idx === 0 ? "true" : "false"}"
+                aria-controls="${panelId}"
+                class="faq-trigger w-full min-h-[56px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left font-semibold text-floresta hover:bg-creme/60 transition-colors"
+              >
+                <span class="text-sm sm:text-base">${item.pergunta}</span>
+                <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-floresta shrink-0 transition-transform duration-200 ${idx === 0 ? "rotate-180" : ""}" aria-hidden="true"></i>
+              </button>
+            </h3>
+            <div
+              id="${panelId}"
+              role="region"
+              aria-labelledby="${btnId}"
+              class="${idx === 0 ? "" : "hidden"} px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base text-[#4B5563] leading-relaxed border-t border-borda/60"
+            >
+              ${item.resposta}
+            </div>
+          `;
+          faqEl.appendChild(wrapper);
+        });
+
+        faqEl.querySelectorAll(".faq-trigger").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            const panel = document.getElementById(btn.getAttribute("aria-controls"));
+            const icon = btn.querySelector(".faq-chevron");
+
+            btn.setAttribute("aria-expanded", String(!expanded));
+            if (panel) panel.classList.toggle("hidden", expanded);
+            if (icon) icon.classList.toggle("rotate-180", !expanded);
+          });
+        });
+      }
+
+      renderizarCardReferenciaHero();
+      renderizarTabelaFaixas();
+    }
+
+    function renderizarCardReferenciaHero() {
+      const ref = calcularSimulacao(
+        MOCK_DATA.tarifasCopelGD2.consumoPadraoKwh,
+        "bifasico",
+        MOCK_DATA.tarifasCopelGD2.cosipPadrao
+      );
+
+      const elConsumo = document.getElementById("hero-ref-consumo");
+      const elEcoAno = document.getElementById("hero-ref-economia-ano");
+      const elDescKwh = document.getElementById("hero-ref-desconto-kwh");
+      const elPctFat = document.getElementById("hero-ref-pct-fatura");
+
+      if (elConsumo) elConsumo.textContent = `${fmtInteiro.format(ref.consumo)} kWh/mês`;
+      if (elEcoAno) elEcoAno.textContent = fmtMoeda.format(ref.projecoes.economia.a1);
+      if (elDescKwh) elDescKwh.textContent = `${fmtMoeda.format(ref.descontoKwh)} / kWh`;
+      if (elPctFat) elPctFat.textContent = fmtPct(ref.pctEconomiaFatura);
+    }
+
+    function renderizarTabelaFaixas() {
+      const tbody = document.getElementById("bind-tabela-faixas");
+      const refTarifaEl = document.getElementById("faixas-referencia-tarifa");
+      if (!tbody) return;
+
+      const base = calcularTarifasBase();
+      tbody.innerHTML = "";
+
+      const faixasVisiveis = MOCK_DATA.faixasDesconto.filter((f) => f.descontoKwh > 0);
+      faixasVisiveis.forEach((faixa) => {
+        const pctTarifa = base.tarifaCheia > 0 ? (faixa.descontoKwh / base.tarifaCheia) * 100 : 0;
+        const pctCredito = base.creditoLiquidoGD2 > 0 ? (faixa.descontoKwh / base.creditoLiquidoGD2) * 100 : 0;
+
+        const faixaLabel = faixa.nome.split("(")[0].trim();
+        const intervaloTexto = faixa.max >= 999999
+          ? `Acima de ${fmtInteiro.format(faixa.min - 1)} kWh`
+          : `${fmtInteiro.format(faixa.min)} a ${fmtInteiro.format(faixa.max)} kWh`;
+
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-creme/60 transition-colors";
+        tr.innerHTML = `
+          <td class="py-4 px-5 font-semibold text-floresta">${faixaLabel}</td>
+          <td class="py-4 px-5 text-[#374151] font-mono tabular-nums">${intervaloTexto}</td>
+          <td class="py-4 px-5 text-right font-mono tabular-nums font-bold text-[#2E7D32]">${fmtMoeda.format(faixa.descontoKwh)}/kWh</td>
+          <td class="py-4 px-5 text-right font-mono tabular-nums font-medium text-[#1F2933]">${fmtPct(pctTarifa)}</td>
+          <td class="py-4 px-5 text-right font-mono tabular-nums font-medium text-[#1F2933]">${fmtPct(pctCredito)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (refTarifaEl) {
+        refTarifaEl.textContent = `Ref.: Tarifa cheia ${fmtMoeda4.format(base.tarifaCheia)}/kWh · Crédito GD II ${fmtMoeda4.format(base.creditoLiquidoGD2)}/kWh`;
+      }
+    }
+
+    // ==================== ATUALIZAÇÃO DO SIMULADOR & GRÁFICO ====================
+    function atualizarSimulador() {
+      const r = calcularSimulacao(appState.consumoKwh, appState.tipoLigacao, appState.cosip);
+      appState.ultimoResultado = r;
+
+      // Parâmetros técnicos no details
+      const elTarifa = document.getElementById("param-tarifa-cheia");
+      const elCredito = document.getElementById("param-credito-gd2");
+      const elFioB = document.getElementById("param-fio-b");
+      const elReaj = document.getElementById("param-reajuste");
+
+      if (elTarifa) elTarifa.textContent = `${fmtMoeda4.format(r.tarifaCheia)} / kWh`;
+      if (elCredito) elCredito.textContent = `${fmtMoeda4.format(r.creditoLiquidoGD2)} / kWh`;
+      if (elFioB) elFioB.textContent = `${Math.round(MOCK_DATA.tarifasCopelGD2.pctFioBAnoAtual * 100)}%`;
+      if (elReaj) elReaj.textContent = `${Math.round(MOCK_DATA.tarifasCopelGD2.reajusteAnual * 100)}% ao ano`;
+
+      // Trava de consumo < 500 kWh
+      const alertaMinimo = document.getElementById("alerta-minimo");
+      if (alertaMinimo) {
+        alertaMinimo.classList.toggle("hidden", !r.abaixoMinimo);
+      }
+
+      // Banner de Faixa
+      document.getElementById("res-faixa-nome").textContent = r.faixa.nome;
+      document.getElementById("res-desconto-kwh").textContent = `${fmtMoeda.format(r.descontoKwh)} / kWh`;
+      document.getElementById("res-pct-tarifa").textContent = fmtPct(r.pctDescontoTarifaCheia);
+      document.getElementById("res-pct-fatura").textContent = fmtPct(r.pctEconomiaFatura);
+
+      // 4 Cards de economia acumulada
+      document.getElementById("res-eco-1m").textContent = fmtMoeda.format(r.projecoes.economia.m1);
+      document.getElementById("res-eco-6m").textContent = fmtMoeda.format(r.projecoes.economia.m6);
+      document.getElementById("res-eco-1a").textContent = fmtMoeda.format(r.projecoes.economia.a1);
+      document.getElementById("res-eco-2a").textContent = fmtMoeda.format(r.projecoes.economia.a2);
+
+      // Card de transparência mensal
+      document.getElementById("res-energia-compensavel").textContent =
+        r.abaixoMinimo
+          ? "Sem compensação ativa (< 500 kWh)"
+          : `Energia compensável: ${fmtInteiro.format(r.energiaCompensavel)} kWh/mês`;
+      document.getElementById("res-conta-atual").textContent = fmtMoeda.format(r.contaAtual);
+      document.getElementById("res-residual-copel").textContent = fmtMoeda.format(r.faturaResidualCopel);
+      document.getElementById("res-cota-elos").textContent = fmtMoeda.format(r.cotaElos);
+
+      const rowTaxa = document.getElementById("row-taxa-aparte");
+      if (MOCK_DATA.tarifasCopelGD2.modoTaxaAdmin === "aparte" && !r.abaixoMinimo) {
+        rowTaxa.classList.remove("hidden");
+        document.getElementById("res-taxa-aparte").textContent = fmtMoeda.format(r.taxaAparte);
+      } else {
+        rowTaxa.classList.add("hidden");
+      }
+
+      document.getElementById("res-total-elos").textContent = fmtMoeda.format(r.totalComElos);
+      document.getElementById("res-economia-mensal-linha").textContent = `${fmtMoeda.format(r.economiaMensal)} (${fmtPct(r.pctEconomiaFatura)})`;
+
+      // Atualiza prévia do resumo no formulário de contato
+      atualizarPreviaResumoContato();
+
+      // Atualiza gráfico (se desbloqueado e visível)
+      if (appState.simuladorDesbloqueado) {
+        atualizarGrafico(r);
+      }
+    }
+
+    function atualizarGrafico(resultado) {
+      const canvas = document.getElementById("grafico-economia");
+      if (!canvas || typeof Chart === "undefined") return;
+
+      const dadosSemElos = [
+        Number(resultado.projecoes.semElos.m1.toFixed(2)),
+        Number(resultado.projecoes.semElos.m6.toFixed(2)),
+        Number(resultado.projecoes.semElos.a1.toFixed(2)),
+        Number(resultado.projecoes.semElos.a2.toFixed(2))
+      ];
+
+      const dadosComElos = [
+        Number(resultado.projecoes.comElos.m1.toFixed(2)),
+        Number(resultado.projecoes.comElos.m6.toFixed(2)),
+        Number(resultado.projecoes.comElos.a1.toFixed(2)),
+        Number(resultado.projecoes.comElos.a2.toFixed(2))
+      ];
+
+      if (appState.chartInstance) {
+        appState.chartInstance.data.datasets[0].data = dadosSemElos;
+        appState.chartInstance.data.datasets[1].data = dadosComElos;
+        appState.chartInstance.update();
+        return;
+      }
+
+      appState.chartInstance = new Chart(canvas.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ["1 Mês", "6 Meses", "1 Ano", "2 Anos*"],
+          datasets: [
+            {
+              label: "Sem Elos Solar",
+              data: dadosSemElos,
+              backgroundColor: "#64748B",
+              hoverBackgroundColor: "#475569",
+              borderRadius: 6,
+              maxBarThickness: 44
+            },
+            {
+              label: "Com Elos Solar",
+              data: dadosComElos,
+              backgroundColor: "#43A047",
+              hoverBackgroundColor: "#2E7D32",
+              borderRadius: 6,
+              maxBarThickness: 44
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: "index",
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: "top",
+              align: "start",
+              labels: {
+                boxWidth: 12,
+                boxHeight: 12,
+                usePointStyle: true,
+                pointStyle: "rectRounded",
+                padding: 16,
+                color: "#194726",
+                font: {
+                  family: "'Plus Jakarta Sans', sans-serif",
+                  size: 12,
+                  weight: "600"
+                }
+              }
+            },
+            tooltip: {
+              backgroundColor: "#194726",
+              titleColor: "#FFFFFF",
+              bodyColor: "#FAF8F2",
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${fmtMoeda.format(ctx.parsed.y)}`,
+                afterBody: (items) => {
+                  if (items.length === 2) {
+                    const diff = items[0].parsed.y - items[1].parsed.y;
+                    return `\nEconomia acumulada: ${fmtMoeda.format(Math.max(0, diff))}`;
+                  }
+                  return "";
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: "#374151",
+                font: {
+                  family: "'Plus Jakarta Sans', sans-serif",
+                  size: 12,
+                  weight: "600"
+                }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              border: { display: false },
+              grid: { color: "#E7E2D5" },
+              ticks: {
+                color: "#5C6670",
+                font: {
+                  family: "'JetBrains Mono', monospace",
+                  size: 11
+                },
+                callback: (val) => {
+                  if (val >= 1000) {
+                    return `R$ ${(val / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil`;
+                  }
+                  return `R$ ${val}`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function montarTextoResumoSimulacao() {
+      const r = appState.ultimoResultado || calcularSimulacao(appState.consumoKwh, appState.tipoLigacao, appState.cosip);
+      const nomesLigacao = {
+        monofasico: "Monofásico (30 kWh)",
+        bifasico: "Bifásico (50 kWh)",
+        trifasico: "Trifásico (100 kWh)"
+      };
+
+      return [
+        "--- RESUMO DA SIMULAÇÃO COPEL GD II (ELOS SOLAR) ---",
+        `Cidade: ${appState.cidade}`,
+        `Tipo de ligação: ${nomesLigacao[r.tipoLigacao] || r.tipoLigacao}`,
+        `Consumo médio mensal: ${fmtInteiro.format(r.consumo)} kWh`,
+        `COSIP informada: ${fmtMoeda.format(r.cosip)}`,
+        `Faixa enquadrada: ${r.faixa.nome}`,
+        `Desconto na compensação: ${fmtMoeda.format(r.descontoKwh)}/kWh (${fmtPct(r.pctDescontoTarifaCheia)} sobre tarifa cheia Copel)`,
+        `Fatura estimada atual (Copel): ${fmtMoeda.format(r.contaAtual)}`,
+        `Nova fatura residual Copel: ${fmtMoeda.format(r.faturaResidualCopel)}`,
+        `Cota associativa Elos Solar: ${fmtMoeda.format(r.cotaElos)}`,
+        `Novo total mensal estimado: ${fmtMoeda.format(r.totalComElos)}`,
+        `Economia mensal estimada: ${fmtMoeda.format(r.economiaMensal)} (${fmtPct(r.pctEconomiaFatura)})`,
+        `Economia estimada em 1 ano: ${fmtMoeda.format(r.projecoes.economia.a1)}`,
+        `Economia estimada em 2 anos: ${fmtMoeda.format(r.projecoes.economia.a2)}`
+      ].join("\n");
+    }
+
+    function atualizarPreviaResumoContato() {
+      const previaEl = document.getElementById("contato-previa-resumo");
+      const checkEl = document.getElementById("contato-incluir-resumo");
+      const r = appState.ultimoResultado;
+      if (!previaEl || !r) return;
+
+      if (checkEl && !checkEl.checked) {
+        previaEl.textContent = "O resumo da simulação não será anexado à mensagem.";
+        return;
+      }
+
+      previaEl.textContent = `Resumo atual: ${appState.cidade} · ${fmtInteiro.format(r.consumo)} kWh/mês · ${r.faixa.nome} · Economia estimada de ${fmtMoeda.format(r.economiaMensal)}/mês (${fmtMoeda.format(r.projecoes.economia.a1)}/ano).`;
+    }
+
+    // ==================== INTEGRAÇÃO GOOGLE SHEETS (ETAPA 3) ====================
+    async function enviarDadosPlanilha(payload) {
+      const url = (MOCK_DATA.integracao.appsScriptUrl || "").trim();
+      if (!url) {
+        return { enviado: false, motivo: "url_nao_configurada" };
+      }
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            ...payload,
+            origem: window.location.href,
+            dataHora: new Date().toISOString()
+          })
+        });
+        return { enviado: true };
+      } catch (_erro) {
+        return { enviado: false, motivo: "erro_rede" };
+      }
+    }
+
+    async function carregarParametrosPlanilha() {
+      const url = (MOCK_DATA.integracao.appsScriptUrl || "").trim();
+      if (!url) return;
+
+      try {
+        const resposta = await fetch(url, { method: "GET", cache: "no-store" });
+        if (!resposta.ok) return;
+
+        const dados = await resposta.json();
+        if (!dados || typeof dados !== "object") return;
+
+        // Sobrescreve tarifas de forma segura mantendo MOCK_DATA como fallback
+        if (dados.tarifasCopelGD2 && typeof dados.tarifasCopelGD2 === "object") {
+          Object.assign(MOCK_DATA.tarifasCopelGD2, dados.tarifasCopelGD2);
+          if (dados.tarifasCopelGD2.disponibilidade && typeof dados.tarifasCopelGD2.disponibilidade === "object") {
+            Object.assign(MOCK_DATA.tarifasCopelGD2.disponibilidade, dados.tarifasCopelGD2.disponibilidade);
+          }
+        }
+
+        // Sobrescreve faixas de desconto se array válido
+        if (Array.isArray(dados.faixasDesconto) && dados.faixasDesconto.length > 0) {
+          MOCK_DATA.faixasDesconto = dados.faixasDesconto;
+        }
+
+        // Sobrescreve e-mail de contato se fornecido
+        if (dados.integracao && typeof dados.integracao.emailContato === "string" && dados.integracao.emailContato.trim()) {
+          MOCK_DATA.integracao.emailContato = dados.integracao.emailContato.trim();
+        }
+
+        // Re-renderiza tabela, card de referência e simulador com novos parâmetros
+        renderizarCardReferenciaHero();
+        renderizarTabelaFaixas();
+        atualizarSimulador();
+      } catch (_erro) {
+        // Falha silenciosa: mantém MOCK_DATA íntegro sem afetar a experiência do usuário
+      }
+    }
+
+    // ==================== VALIDAÇÃO E INTERAÇÕES ====================
+    function validarEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+    }
+
+    function formatarTelefoneBR(valor) {
+      const digitos = valor.replace(/\D/g, "").slice(0, 11);
+      if (digitos.length <= 2) return digitos;
+      if (digitos.length <= 6) return `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
+      if (digitos.length <= 10) return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 6)}-${digitos.slice(6)}`;
+      return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
+    }
+
+    function configurarEventos() {
+      // Menu Mobile
+      const btnMenu = document.getElementById("btn-menu-mobile");
+      const menuPainel = document.getElementById("menu-mobile-painel");
+      if (btnMenu && menuPainel) {
+        btnMenu.addEventListener("click", () => {
+          const aberto = btnMenu.getAttribute("aria-expanded") === "true";
+          btnMenu.setAttribute("aria-expanded", String(!aberto));
+          menuPainel.classList.toggle("hidden", aberto);
+        });
+
+        menuPainel.querySelectorAll(".mobile-nav-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            btnMenu.setAttribute("aria-expanded", "false");
+            menuPainel.classList.add("hidden");
+          });
+        });
+      }
+
+      // Foco inteligente ao clicar nos CTAs para o simulador
+      ["header-cta-simular", "hero-cta-principal"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("click", () => {
+          setTimeout(() => {
+            const alvo = appState.simuladorDesbloqueado
+              ? document.getElementById("sim-consumo-input")
+              : document.getElementById("gate-email-input");
+            if (alvo) alvo.focus({ preventScroll: true });
+          }, 350);
+        });
+      });
+
+      // PASSO 1: Gate de liberação por e-mail
+      const formGate = document.getElementById("form-gate-email");
+      const gateInput = document.getElementById("gate-email-input");
+      const gateErro = document.getElementById("gate-email-erro");
+
+      if (formGate) {
+        formGate.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = (gateInput.value || "").trim();
+
+          if (!validarEmail(email)) {
+            gateErro.textContent = "Por favor, informe um endereço de e-mail válido para liberar o simulador.";
+            gateErro.classList.remove("hidden");
+            gateInput.setAttribute("aria-invalid", "true");
+            gateInput.focus();
+            return;
+          }
+
+          gateErro.classList.add("hidden");
+          gateInput.removeAttribute("aria-invalid");
+
+          // Salva e-mail no estado e pré-preenche o formulário de contato
+          appState.emailUsuario = email;
+          appState.simuladorDesbloqueado = true;
+
+          const contatoEmail = document.getElementById("contato-email");
+          if (contatoEmail && !contatoEmail.value) {
+            contatoEmail.value = email;
+          }
+
+          const emailAtivoEl = document.getElementById("simulador-email-ativo");
+          if (emailAtivoEl) emailAtivoEl.textContent = email;
+
+          // Desbloqueia suavemente o simulador
+          document.getElementById("simulador-gate").classList.add("hidden");
+          const simConteudo = document.getElementById("simulador-conteudo");
+          simConteudo.classList.remove("hidden");
+
+          // Envia registro de acesso em segundo plano (se URL configurada)
+          enviarDadosPlanilha({
+            tipo: "acesso_simulador",
+            email
+          });
+
+          // Renderiza resultados e inicializa Chart.js no próximo frame de layout
+          requestAnimationFrame(() => {
+            atualizarSimulador();
+            if (typeof lucide !== "undefined") lucide.createIcons();
+          });
+        });
+      }
+
+      // PASSO 2: Controles do Simulador
+      const simCidade = document.getElementById("sim-cidade");
+      if (simCidade) {
+        simCidade.addEventListener("change", (e) => {
+          appState.cidade = e.target.value;
+          atualizarPreviaResumoContato();
+        });
+      }
+
+      // Tipo de ligação (radiogroup estilizado)
+      const botoesLigacao = document.querySelectorAll(".btn-ligacao");
+      botoesLigacao.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tipo = btn.getAttribute("data-ligacao");
+          appState.tipoLigacao = tipo;
+
+          botoesLigacao.forEach((b) => {
+            const ativo = b.getAttribute("data-ligacao") === tipo;
+            b.setAttribute("aria-checked", String(ativo));
+            if (ativo) {
+              b.className = "btn-ligacao min-h-[54px] px-2 py-2 rounded-xl border border-floresta bg-floresta text-white text-center transition-colors";
+            } else {
+              b.className = "btn-ligacao min-h-[54px] px-2 py-2 rounded-xl border border-borda bg-creme/60 text-floresta hover:bg-creme text-center transition-colors";
+            }
+          });
+
+          atualizarSimulador();
+        });
+      });
+
+      // Sincronização Input Numérico <-> Slider de Consumo
+      const inputConsumo = document.getElementById("sim-consumo-input");
+      const sliderConsumo = document.getElementById("sim-consumo-slider");
+
+      if (inputConsumo && sliderConsumo) {
+        inputConsumo.addEventListener("input", (e) => {
+          const val = Math.max(0, Number(e.target.value) || 0);
+          appState.consumoKwh = val;
+          sliderConsumo.value = String(Math.min(8000, Math.max(200, val)));
+          atualizarSimulador();
+        });
+
+        sliderConsumo.addEventListener("input", (e) => {
+          const val = Number(e.target.value) || 0;
+          appState.consumoKwh = val;
+          inputConsumo.value = String(val);
+          atualizarSimulador();
+        });
+      }
+
+      // COSIP
+      const inputCosip = document.getElementById("sim-cosip");
+      if (inputCosip) {
+        inputCosip.addEventListener("input", (e) => {
+          appState.cosip = Math.max(0, Number(e.target.value) || 0);
+          atualizarSimulador();
+        });
+      }
+
+      // Máscara de telefone e checkbox de resumo
+      const telInput = document.getElementById("contato-telefone");
+      if (telInput) {
+        telInput.addEventListener("input", (e) => {
+          e.target.value = formatarTelefoneBR(e.target.value);
+        });
+      }
+
+      const checkResumo = document.getElementById("contato-incluir-resumo");
+      if (checkResumo) {
+        checkResumo.addEventListener("change", atualizarPreviaResumoContato);
+      }
+
+      // Formulário de Contato / Conversão
+      const formContato = document.getElementById("form-contato");
+      const erroContato = document.getElementById("contato-erro");
+      const boxSucesso = document.getElementById("contato-sucesso");
+      const btnNovaMsg = document.getElementById("btn-nova-mensagem");
+
+      if (formContato) {
+        formContato.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const nome = (document.getElementById("contato-nome").value || "").trim();
+          const email = (document.getElementById("contato-email").value || "").trim();
+          const telefone = (document.getElementById("contato-telefone").value || "").trim();
+          const mensagem = (document.getElementById("contato-mensagem").value || "").trim();
+          const incluirResumo = document.getElementById("contato-incluir-resumo").checked;
+
+          if (nome.length < 2) {
+            erroContato.textContent = "Por favor, informe seu nome completo.";
+            erroContato.classList.remove("hidden");
+            document.getElementById("contato-nome").focus();
+            return;
+          }
+
+          if (!validarEmail(email)) {
+            erroContato.textContent = "Por favor, informe um endereço de e-mail válido.";
+            erroContato.classList.remove("hidden");
+            document.getElementById("contato-email").focus();
+            return;
+          }
+
+          if (telefone.replace(/\D/g, "").length < 10) {
+            erroContato.textContent = "Por favor, informe um telefone ou WhatsApp com DDD.";
+            erroContato.classList.remove("hidden");
+            document.getElementById("contato-telefone").focus();
+            return;
+          }
+
+          erroContato.classList.add("hidden");
+
+          const r = appState.ultimoResultado || calcularSimulacao(appState.consumoKwh, appState.tipoLigacao, appState.cosip);
+          const resumoTexto = incluirResumo ? montarTextoResumoSimulacao() : "";
+
+          const payloadCompleto = {
+            tipo: "contato_simulacao",
+            nome,
+            email,
+            telefone,
+            mensagem,
+            incluirResumo,
+            simulacao: {
+              cidade: appState.cidade,
+              tipoLigacao: r.tipoLigacao,
+              consumoKwh: r.consumo,
+              cosip: r.cosip,
+              faixaNome: r.faixa.nome,
+              descontoKwh: r.descontoKwh,
+              contaAtual: Number(r.contaAtual.toFixed(2)),
+              faturaResidualCopel: Number(r.faturaResidualCopel.toFixed(2)),
+              cotaElos: Number(r.cotaElos.toFixed(2)),
+              totalComElos: Number(r.totalComElos.toFixed(2)),
+              economiaMensal: Number(r.economiaMensal.toFixed(2)),
+              economia1Ano: Number(r.projecoes.economia.a1.toFixed(2)),
+              economia2Anos: Number(r.projecoes.economia.a2.toFixed(2)),
+              pctEconomiaFatura: Number(r.pctEconomiaFatura.toFixed(2))
+            }
+          };
+
+          const btnSubmit = document.getElementById("btn-enviar-contato");
+          btnSubmit.disabled = true;
+          btnSubmit.classList.add("opacity-75");
+
+          const resultadoEnvio = await enviarDadosPlanilha(payloadCompleto);
+
+          btnSubmit.disabled = false;
+          btnSubmit.classList.remove("opacity-75");
+
+          // Monta link mailto com assunto e corpo já preenchidos
+          const emailDestino = MOCK_DATA.integracao.emailContato;
+          const assunto = `Interesse na Associação Elos Solar — ${nome} (${appState.cidade})`;
+          const partesCorpo = [
+            `Olá, equipe da ${MOCK_DATA.institucional.nomeAssociacao}!`,
+            "",
+            `Nome: ${nome}`,
+            `E-mail: ${email}`,
+            `Telefone/WhatsApp: ${telefone}`,
+            mensagem ? `\nMensagem:\n${mensagem}` : "",
+            resumoTexto ? `\n${resumoTexto}` : ""
+          ].filter(Boolean);
+
+          const mailtoUrl = `mailto:${encodeURIComponent(emailDestino)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(partesCorpo.join("\n"))}`;
+          document.getElementById("btn-mailto-direto").setAttribute("href", mailtoUrl);
+
+          const tituloSucesso = document.getElementById("contato-sucesso-titulo");
+          const textoSucesso = document.getElementById("contato-sucesso-texto");
+
+          if (resultadoEnvio.enviado) {
+            tituloSucesso.textContent = "Mensagem registrada com sucesso!";
+            textoSucesso.textContent = `Recebemos seus dados e o resumo da sua simulação. Nossa equipe retornará pelo contato informado. Se preferir agilizar, você também pode abrir o e-mail pronto abaixo.`;
+          } else {
+            tituloSucesso.textContent = "Tudo pronto para enviar sua mensagem!";
+            textoSucesso.textContent = `Preparamos seu e-mail para ${emailDestino} com seus dados${incluirResumo ? " e o resumo completo da simulação" : ""}. Clique no botão abaixo para abrir seu aplicativo de e-mail e concluir o envio.`;
+          }
+
+          boxSucesso.classList.remove("hidden");
+          boxSucesso.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      }
+
+      if (btnNovaMsg) {
+        btnNovaMsg.addEventListener("click", () => {
+          boxSucesso.classList.add("hidden");
+          document.getElementById("contato-mensagem").focus();
+        });
+      }
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderizarConteudoInstitucional();
+      configurarEventos();
+      atualizarSimulador();
+      carregarParametrosPlanilha();
+
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
