@@ -10,7 +10,8 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#194726" />
-  <link rel="icon" type="image/png" href="imagens/logo.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="imagem/simbolo.png" />
+  <link rel="apple-touch-icon" href="imagem/simbolo.png" />
 
   <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono (numerais tabulares) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +33,8 @@
             'folha-escuro': '#2E7D32',
             solar: '#F5A623',
             campo: '#D97706',
-            'campo-hover': '#B45309'
+            'campo-hover': '#B45309',
+            azulSolar: '#1E3A8A'
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
@@ -144,47 +146,45 @@
   </a>
 
   <!-- ==================== HEADER FIXO LIMPO ==================== -->
-  <header class="sticky top-0 z-40 h-[72px] bg-creme/95 backdrop-blur border-b border-borda">
+  <header class="sticky top-0 z-40 h-24 bg-white/95 backdrop-blur-md border-b border-borda">
     <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6 lg:gap-8">
-      <!-- Zona 1: Logotipo oficial com fallback automático SVG -->
-      <!-- [MOCK-BIND: integracao.logoUrl] -->
-      <a href="#topo" class="inline-flex items-center shrink-0 focus-visible:rounded-lg" aria-label="Associação Elos Solar — Início">
-        <span class="h-14 overflow-hidden inline-flex items-center">
-          <img
-            src="imagens/logo.png"
-            alt="Associação Elos Solar"
-            referrerpolicy="no-referrer"
-            class="h-16 w-auto object-contain mix-blend-multiply scale-[1.22] -translate-y-[1px]"
-            onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden'); this.parentElement.nextElementSibling.classList.add('inline-flex');"
-          />
-        </span>
-        <span class="hidden items-center gap-2.5">
-          <svg width="38" height="24" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
-            <rect x="2.5" y="4.5" width="23" height="19" rx="9.5" stroke="#43A047" stroke-width="3.6" />
-            <rect x="18.5" y="4.5" width="23" height="19" rx="9.5" stroke="#D97706" stroke-width="3.6" />
-            <path d="M18.5 14C18.5 8.75329 22.7533 4.5 28 4.5H30" stroke="#D97706" stroke-width="3.6" stroke-linecap="round" />
-            <path d="M25.5 14C25.5 19.2467 21.2467 23.5 16 23.5H14" stroke="#43A047" stroke-width="3.6" stroke-linecap="round" />
-          </svg>
-          <span class="font-extrabold tracking-tight text-sm sm:text-base text-floresta whitespace-nowrap">
-            ELOS SOLAR <span class="font-semibold text-campo">ASSOCIAÇÃO</span>
-          </span>
+      <!-- Zona 1: Símbolo oficial ampliado + tipografia institucional empilhada -->
+      <!-- [MOCK-BIND: imagens.simbolo] -->
+      <a href="#inicio" class="inline-flex items-center gap-3 shrink-0 focus-visible:rounded-lg" aria-label="Associação Elos Solar — Início">
+        <img
+          src="imagem/simbolo.png"
+          alt="Símbolo Associação Elos Solar"
+          referrerpolicy="no-referrer"
+          class="h-14 sm:h-16 md:h-20 w-auto object-contain shrink-0"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <svg width="44" height="28" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="hidden shrink-0">
+          <rect x="2.5" y="4.5" width="23" height="19" rx="9.5" stroke="#43A047" stroke-width="3.6" />
+          <rect x="18.5" y="4.5" width="23" height="19" rx="9.5" stroke="#D97706" stroke-width="3.6" />
+          <path d="M18.5 14C18.5 8.75329 22.7533 4.5 28 4.5H30" stroke="#D97706" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M25.5 14C25.5 19.2467 21.2467 23.5 16 23.5H14" stroke="#43A047" stroke-width="3.6" stroke-linecap="round" />
+        </svg>
+        <span class="flex flex-col justify-center">
+          <span class="text-xl md:text-2xl font-extrabold leading-none text-floresta tracking-tight whitespace-nowrap">ELOS SOLAR</span>
+          <span class="text-xs md:text-sm font-bold tracking-widest uppercase text-campo mt-0.5 whitespace-nowrap">ASSOCIAÇÃO</span>
         </span>
       </a>
 
       <!-- Zona 2: Links de navegação limpos (1 linha) -->
-      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#374151]">
-        <a href="#simulador" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Simulador</a>
-        <a href="#faixas" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Faixas de Desconto</a>
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#374151]">
+        <a href="#inicio" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Início</a>
         <a href="#como-funciona" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Como Funciona</a>
+        <a href="#faixas" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Faixas de Desconto</a>
+        <a href="#simulador" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Simulador</a>
         <a href="#contato" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Contato</a>
       </nav>
 
       <!-- Zona 3: Ação principal + botão de menu mobile -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2.5 shrink-0">
         <a
           href="#simulador"
           id="header-cta-simular"
-          class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-lg bg-campo hover:bg-campo-hover text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+          class="inline-flex items-center justify-center min-h-[42px] px-5 py-2 rounded-full bg-campo hover:bg-campo-hover text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 shadow-sm"
         >
           Simular Economia
         </a>
@@ -194,7 +194,7 @@
           aria-expanded="false"
           aria-controls="menu-mobile-painel"
           aria-label="Abrir menu de navegação"
-          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-borda bg-white text-floresta hover:bg-[#F3EFE4] transition-colors"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-borda bg-white text-floresta hover:bg-[#F3EFE4] transition-colors"
         >
           <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
         </button>
@@ -202,96 +202,61 @@
     </div>
 
     <!-- Menu Mobile -->
-    <div id="menu-mobile-painel" class="hidden md:hidden bg-white border-b border-borda px-4 py-3 shadow-sm">
+    <div id="menu-mobile-painel" class="hidden lg:hidden bg-white border-b border-borda px-4 py-3 shadow-sm">
       <nav aria-label="Navegação móvel" class="flex flex-col gap-1">
-        <a href="#simulador" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Simulador</a>
-        <a href="#faixas" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Faixas de Desconto</a>
+        <a href="#inicio" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Início</a>
         <a href="#como-funciona" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Como Funciona</a>
+        <a href="#faixas" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Faixas de Desconto</a>
+        <a href="#simulador" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Simulador</a>
         <a href="#contato" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Contato</a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo-principal">
-    <!-- ==================== 1. HERO INSTITUCIONAL ==================== -->
-    <section class="pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-borda">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <!-- Coluna Esquerda: Proposta de Valor -->
-          <div class="lg:col-span-7 flex flex-col justify-center">
-            <!-- [MOCK-BIND: institucional.heroKicker] -->
-            <p id="bind-hero-kicker" class="text-xs sm:text-sm font-semibold text-floresta/80 tracking-wide mb-4"></p>
+    <!-- ==================== 1. BANNER HERO COM IMAGEM DE FUNDO OFICIAL ==================== -->
+    <section
+      id="inicio"
+      style="background-image: url('imagem/banner_fundo.jpg');"
+      class="relative overflow-hidden bg-cover bg-right bg-no-repeat border-b border-[#E7E2D5] py-12 md:py-16 lg:py-20 scroll-mt-24"
+    >
+      <!-- Camada sutil de proteção para leitura em telas menores -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-[#FAF8F2]/85 via-[#FAF8F2]/35 to-transparent lg:from-[#FAF8F2]/40 lg:via-transparent pointer-events-none"
+        aria-hidden="true"
+      ></div>
 
-            <!-- [MOCK-BIND: institucional.heroTitulo] -->
-            <h1 id="bind-hero-titulo" class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-floresta leading-[1.12] tracking-tight mb-5"></h1>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Coluna Esquerda: Título, Subtítulo e 3 Pilares Horizontais Compactos -->
+          <div class="lg:col-span-7">
+            <!-- [MOCK-BIND: hero_titulo] -->
+            <h1 id="bind-hero-titulo" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B4329] leading-tight tracking-tight">
+              Economize na sua conta de luz da Copel sem instalar placas
+            </h1>
 
-            <!-- [MOCK-BIND: institucional.heroSubtitulo] -->
-            <p id="bind-hero-subtitulo" class="text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-2xl mb-8"></p>
+            <!-- [MOCK-BIND: hero_subtitulo] -->
+            <p id="bind-hero-subtitulo" class="text-base sm:text-lg text-slate-700 mt-4 max-w-xl leading-relaxed">
+              Geração compartilhada de energia solar em usina própria para Mandaguaçu, Maringá e região, sem obras e sem custo de adesão.
+            </p>
 
-            <div class="flex flex-wrap items-center gap-4">
-              <a
-                href="#simulador"
-                id="hero-cta-principal"
-                class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-campo hover:bg-campo-hover text-white font-semibold text-base transition-colors whitespace-nowrap"
-              >
-                <!-- [MOCK-BIND: institucional.heroCtaTexto] -->
-                <span id="bind-hero-cta"></span>
-                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
-              </a>
-              <a
-                href="#faixas"
-                class="inline-flex items-center justify-center min-h-[48px] px-4 py-3 text-sm sm:text-base font-semibold text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap"
-              >
-                Consultar faixas de desconto
-              </a>
-            </div>
-
-            <!-- [MOCK-BIND: institucional.heroNotaRegulatoria] -->
-            <p id="bind-hero-nota" class="mt-6 text-xs sm:text-sm text-[#5C6670]"></p>
+            <!-- Os 3 Pilares da Marca em cards horizontais compactos -->
+            <!-- [MOCK-BIND: pilares] -->
+            <div id="bind-pilares" class="flex flex-wrap gap-3 mt-7"></div>
           </div>
 
-          <!-- Coluna Direita: Cartão Editorial de Referência GD II (alimentado por MOCK_DATA) -->
-          <div class="lg:col-span-5 flex">
-            <div class="w-full bg-white border border-borda rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-3 pb-4 border-b border-borda">
-                  <span class="text-xs font-semibold text-floresta/75">Exemplo de Referência · Copel PR</span>
-                  <span class="text-xs font-semibold text-[#2E7D32]">Lei 14.300/2022</span>
-                </div>
-
-                <div class="mt-6">
-                  <p class="text-sm text-[#5C6670]">Para um consumo médio de <strong id="hero-ref-consumo" class="text-floresta font-mono tabular-nums">1.500 kWh/mês</strong></p>
-                  <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-floresta font-mono tabular-nums tracking-tight" id="hero-ref-economia-ano">R$ 0,00</p>
-                  <p class="mt-1 text-sm font-medium text-[#2E7D32]">de economia estimada em 12 meses</p>
-                </div>
-
-                <dl class="mt-6 pt-5 border-t border-borda space-y-3 text-sm">
-                  <div class="flex items-center justify-between gap-4">
-                    <dt class="text-[#5C6670]">Desconto na compensação</dt>
-                    <dd id="hero-ref-desconto-kwh" class="font-semibold text-floresta font-mono tabular-nums">R$ 0,15 / kWh</dd>
-                  </div>
-                  <div class="flex items-center justify-between gap-4">
-                    <dt class="text-[#5C6670]">Redução sobre a fatura total</dt>
-                    <dd id="hero-ref-pct-fatura" class="font-semibold text-[#2E7D32] font-mono tabular-nums">0,0%</dd>
-                  </div>
-                  <div class="flex items-center justify-between gap-4">
-                    <dt class="text-[#5C6670]">Investimento em obras ou placas</dt>
-                    <dd class="font-semibold text-floresta font-mono tabular-nums">R$ 0,00</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div class="mt-6 pt-4 border-t border-borda flex items-center justify-between text-xs text-[#5C6670]">
-                <span>Cálculo transparente com Fio B 2026</span>
-                <a href="#simulador" class="font-semibold text-campo hover:text-campo-hover whitespace-nowrap">Personalizar →</a>
-              </div>
-            </div>
+          <!-- Coluna Direita: Símbolo oficial grande solto sobre o fundo do banner -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <!-- [MOCK-BIND: imagens.simbolo] -->
+            <img
+              src="imagem/simbolo.png"
+              alt="Símbolo Associação Elos Solar"
+              referrerpolicy="no-referrer"
+              class="w-72 sm:w-96 lg:w-full max-w-[460px] h-auto object-contain mix-blend-multiply drop-shadow-sm transition-transform duration-500 hover:scale-105"
+              onerror="this.classList.add('hidden');"
+            />
           </div>
         </div>
-
-        <!-- Os 3 Pilares Institucionais da Marca -->
-        <!-- [MOCK-BIND: pilares] -->
-        <div id="bind-pilares" class="mt-12 sm:mt-16 pt-10 border-t border-borda grid grid-cols-1 md:grid-cols-3 gap-8"></div>
       </div>
     </section>
 
@@ -702,11 +667,22 @@
     </section>
 
     <!-- ==================== 4. FORMULÁRIO DE MENSAGEM DIRETA (CONVERSÃO) ==================== -->
-    <section id="contato" class="hidden py-14 sm:py-20 border-b border-borda scroll-mt-16">
+    <section id="contato" class="hidden py-14 sm:py-20 border-b border-borda scroll-mt-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <!-- Coluna de Chamada e Canal Direto -->
           <div class="lg:col-span-5 space-y-5">
+            <!-- Selo circular oficial centralizado acima do título -->
+            <!-- [MOCK-BIND: imagens.seloCircular] -->
+            <div class="flex justify-center">
+              <img
+                src="imagem/selo_circular.png"
+                alt="Selo oficial Associação Elos Solar"
+                referrerpolicy="no-referrer"
+                class="w-20 h-20 object-contain"
+                onerror="this.parentElement.classList.add('hidden');"
+              />
+            </div>
             <!-- [MOCK-BIND: institucional.secaoContatoTitulo] -->
             <h2 id="bind-contato-titulo" class="text-2xl sm:text-3xl font-bold text-floresta tracking-tight"></h2>
             <!-- [MOCK-BIND: institucional.secaoContatoSubtitulo] -->
@@ -887,27 +863,24 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
         <!-- Marca e Descrição -->
         <div class="md:col-span-6 space-y-4">
-          <!-- [MOCK-BIND: integracao.logoUrl] -->
-          <a href="#topo" class="inline-flex items-center focus-visible:outline-white rounded-2xl" aria-label="Voltar ao topo — Associação Elos Solar">
-            <span class="h-16 px-4 rounded-2xl bg-creme border border-white/15 overflow-hidden inline-flex items-center justify-center">
-              <img
-                src="imagens/logo.png"
-                alt="Associação Elos Solar"
-                referrerpolicy="no-referrer"
-                class="h-20 w-auto object-contain mix-blend-multiply scale-[1.18] -translate-y-[1px]"
-                onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden'); this.parentElement.nextElementSibling.classList.add('inline-flex');"
-              />
-            </span>
-            <span class="hidden items-center gap-2.5">
-              <svg width="38" height="24" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
-                <rect x="2.5" y="4.5" width="23" height="19" rx="9.5" stroke="#43A047" stroke-width="3.6" />
-                <rect x="18.5" y="4.5" width="23" height="19" rx="9.5" stroke="#D97706" stroke-width="3.6" />
-                <path d="M18.5 14C18.5 8.75329 22.7533 4.5 28 4.5H30" stroke="#D97706" stroke-width="3.6" stroke-linecap="round" />
-                <path d="M25.5 14C25.5 19.2467 21.2467 23.5 16 23.5H14" stroke="#43A047" stroke-width="3.6" stroke-linecap="round" />
-              </svg>
-              <span class="font-extrabold tracking-tight text-base text-white whitespace-nowrap">
-                ELOS SOLAR <span class="font-semibold text-solar">ASSOCIAÇÃO</span>
-              </span>
+          <!-- [MOCK-BIND: imagens.seloCircular] -->
+          <a href="#inicio" class="inline-flex items-center gap-3.5 focus-visible:outline-white rounded-2xl" aria-label="Voltar ao início — Associação Elos Solar">
+            <img
+              src="imagem/selo_circular.png"
+              alt="Selo oficial Associação Elos Solar"
+              referrerpolicy="no-referrer"
+              class="h-16 w-16 rounded-full bg-white p-1.5 object-contain shrink-0"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg width="38" height="24" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="hidden shrink-0">
+              <rect x="2.5" y="4.5" width="23" height="19" rx="9.5" stroke="#43A047" stroke-width="3.6" />
+              <rect x="18.5" y="4.5" width="23" height="19" rx="9.5" stroke="#D97706" stroke-width="3.6" />
+              <path d="M18.5 14C18.5 8.75329 22.7533 4.5 28 4.5H30" stroke="#D97706" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M25.5 14C25.5 19.2467 21.2467 23.5 16 23.5H14" stroke="#43A047" stroke-width="3.6" stroke-linecap="round" />
+            </svg>
+            <span class="flex flex-col">
+              <span class="font-extrabold tracking-tight text-lg text-white leading-none whitespace-nowrap">ELOS SOLAR</span>
+              <span class="text-xs font-bold tracking-widest uppercase text-solar mt-1 whitespace-nowrap">ASSOCIAÇÃO</span>
             </span>
           </a>
           <!-- [MOCK-BIND: institucional.rodapeDescricao] -->
@@ -952,15 +925,19 @@
     const MOCK_DATA = {
       integracao: {
         appsScriptUrl: "https://script.google.com/macros/s/AKfycbyTOl7aReM9fgQhqOIGkYiRZtrI6kObTuo6LnptsFxX8uchQr0HBoDqlytvDrUDwUWu/exec",
-        emailContato: "associacaoelossolar@gmail.com",
-        logoUrl: "imagens/logo.png"
+        emailContato: "associacaoelossolar@gmail.com"
+      },
+      imagens: {
+        simbolo: "imagem/simbolo.png",
+        seloCircular: "imagem/selo_circular.png",
+        bannerFundo: "imagem/banner_fundo.jpg"
       },
       institucional: {
         nomeAssociacao: "Associação Elos Solar",
         areaAtendimento: "Mandaguaçu e Maringá — PR · Área de concessão Copel",
         heroKicker: "Geração Compartilhada · Área Copel PR · Mandaguaçu e Maringá",
-        heroTitulo: "Reduza sua fatura da Copel com energia solar compartilhada, sem obras nem placas",
-        heroSubtitulo: "A Associação Elos Solar conecta você à compensação de créditos gerados em nossa usina solar própria. Você continua atendido pela Copel, recebe créditos todos os meses e economiza com total transparência.",
+        heroTitulo: "Economize na sua conta de luz da Copel sem instalar placas",
+        heroSubtitulo: "Geração compartilhada de energia solar em usina própria para Mandaguaçu, Maringá e região, sem obras e sem custo de adesão.",
         heroCtaTexto: "Simular minha economia",
         heroNotaRegulatoria: "Modelo associativo de geração compartilhada regulamentado pela Lei 14.300/2022 (Marco Legal da Geração Distribuída).",
         secaoFaixasTitulo: "Faixas de desconto transparentes na compensação de créditos",
@@ -1017,16 +994,19 @@
       pilares: [
         {
           numero: "01",
+          icone: "heart-handshake",
           titulo: "União Fraterna",
           descricao: "Modelo associativo transparente em que os associados compartilham os resultados da geração limpa por meio de cota associativa clara e justa."
         },
         {
           numero: "02",
+          icone: "sun",
           titulo: "Energia Solar",
           descricao: "Usina fotovoltaica própria operando na modalidade GD II (Lei 14.300/2022), com compensação de créditos mensal direto na sua unidade Copel."
         },
         {
           numero: "03",
+          icone: "sprout",
           titulo: "Do Campo",
           descricao: "Raízes no campo paranaense e atendimento próximo para residências, propriedades rurais e comércios em Mandaguaçu, Maringá e região Copel PR."
         }
@@ -1261,17 +1241,17 @@
         }
       });
 
-      // Pilares (3 itens)
+      // Pilares (3 itens em cards horizontais compactos)
       const pilaresEl = document.getElementById("bind-pilares");
       if (pilaresEl) {
         pilaresEl.innerHTML = "";
         MOCK_DATA.pilares.slice(0, 3).forEach((pilar) => {
           const item = document.createElement("div");
-          item.className = "space-y-2";
+          item.className = "bg-white/95 backdrop-blur-sm border border-[#E7E2D5] shadow-sm rounded-xl px-4 py-2.5 flex items-center gap-2.5";
+          item.title = pilar.descricao;
           item.innerHTML = `
-            <p class="text-xs font-mono font-semibold text-campo">${pilar.numero}.</p>
-            <h2 class="text-lg font-bold text-floresta">${pilar.titulo}</h2>
-            <p class="text-sm text-[#4B5563] leading-relaxed">${pilar.descricao}</p>
+            <i data-lucide="${pilar.icone || "sun"}" class="w-4 h-4 text-folha shrink-0" aria-hidden="true"></i>
+            <span class="text-xs sm:text-sm font-bold tracking-wide uppercase text-floresta whitespace-nowrap">${pilar.titulo}</span>
           `;
           pilaresEl.appendChild(item);
         });
