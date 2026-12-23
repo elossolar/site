@@ -384,7 +384,7 @@
                   class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4CEBE] bg-white text-sm sm:text-base text-[#1F2933] focus:border-floresta transition-colors"
                 ></select>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura Copel: endereço da unidade consumidora no cabeçalho.
+                  Onde olhar na sua fatura: endereço da unidade consumidora no cabeçalho.
                 </p>
               </div>
 
@@ -426,7 +426,7 @@
                   </button>
                 </div>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura Copel: quadro "Dados da Unidade / Classificação" (Monofásico, Bifásico ou Trifásico).
+                  Onde olhar na sua fatura : quadro "Dados da Unidade / Classificação" (Monofásico, Bifásico ou Trifásico).
                 </p>
               </fieldset>
 
@@ -469,7 +469,7 @@
                   <span>8.000 kWh</span>
                 </div>
                 <p class="mt-2 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura Copel: "Consumo Faturado (kWh)" ou a média do gráfico de histórico dos últimos 12 meses.
+                  Onde olhar na sua fatura: "Consumo Faturado (kWh)" ou a média do gráfico de histórico dos últimos 12 meses.
                 </p>
               </div>
 
@@ -491,7 +491,7 @@
                   />
                 </div>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura Copel: item "Contrib. Ilum. Pública — Município" na tabela de valores faturados.
+                  Onde olhar na sua fatura: item "Contrib. Ilum. Pública — Município" na tabela de valores faturados.
                 </p>
               </div>
 
@@ -502,7 +502,7 @@
                 </summary>
                 <dl class="mt-3 space-y-2 pt-2">
                   <div class="flex justify-between gap-2">
-                    <dt>Tarifa cheia Copel estimada</dt>
+                    <dt>Tarifa cheia da companhia de energia estimada</dt>
                     <dd id="param-tarifa-cheia" class="font-mono tabular-nums font-semibold text-floresta">R$ 0,0000 / kWh</dd>
                   </div>
                   <div class="flex justify-between gap-2">
@@ -611,7 +611,7 @@
                   <div class="pb-5 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-borda flex flex-col justify-between">
                     <div>
                       <p class="text-xs font-semibold text-[#5C6670]">Cenário Atual (Sem Elos Solar)</p>
-                      <p class="mt-1 text-sm text-[#4B5563]">Fatura integral na Copel (energia + COSIP)</p>
+                      <p class="mt-1 text-sm text-[#4B5563]">Fatura integral na distribuidora (energia + COSIP)</p>
                       <p id="res-conta-atual" class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#374151] font-mono tabular-nums">R$ 0,00</p>
                     </div>
                     <p class="mt-4 text-xs text-[#5C6670]">
@@ -623,7 +623,7 @@
                   <div class="space-y-2.5 text-sm">
                     <p class="text-xs font-semibold text-[#2E7D32]">Com a Associação Elos Solar</p>
                     <div class="flex items-center justify-between gap-3">
-                      <span class="text-[#4B5563]">Nova fatura residual Copel</span>
+                      <span class="text-[#4B5563]">Nova fatura residual da distribuidora</span>
                       <span id="res-residual-copel" class="font-mono tabular-nums font-semibold text-[#1F2933]">R$ 0,00</span>
                     </div>
                     <div class="flex items-center justify-between gap-3">
@@ -772,7 +772,7 @@
                     class="mt-0.5 w-5 h-5 rounded border-[#D4CEBE] text-floresta focus:ring-floresta accent-[#194726]"
                   />
                   <span class="text-sm text-[#374151]">
-                    Incluir automaticamente o resumo da minha simulação Copel GD II na mensagem.
+                    Incluir automaticamente o resumo da minha simulação da distribuidora GD II na mensagem.
                   </span>
                 </label>
                 <p id="contato-previa-resumo" class="mt-2 ml-8 text-xs text-[#5C6670] font-mono tabular-nums"></p>
@@ -900,7 +900,7 @@
         <div class="md:col-span-3 space-y-2.5 text-sm">
           <h3 class="font-semibold text-white">Navegação</h3>
           <ul class="space-y-2 text-white/80">
-            <li><a href="#simulador" class="hover:text-white hover:underline underline-offset-4">Simulador Copel GD II</a></li>
+            <li><a href="#simulador" class="hover:text-white hover:underline underline-offset-4">Simulador de Geração Compartilhada</a></li>
             <li><a href="#faixas" class="hover:text-white hover:underline underline-offset-4">Faixas de Desconto</a></li>
             <li><a href="#como-funciona" class="hover:text-white hover:underline underline-offset-4">Como Funciona</a></li>
             <li><a href="#contato" class="hover:text-white hover:underline underline-offset-4">Fale Conosco</a></li>
@@ -1006,13 +1006,13 @@
           numero: "03",
           icone: "sprout",
           titulo: "Do Campo",
-          descricao: "Raízes no campo paranaense e atendimento próximo para residências, propriedades rurais e comércios em Mandaguaçu, Maringá e região Copel PR."
+          descricao: "Raízes no campo paranaense e atendimento próximo para residências, propriedades rurais e comércios em Mandaguaçu, Maringá e região no PR."
         }
       ],
       comoFunciona: [
         {
           passo: "1",
-          titulo: "Simule sua conta Copel",
+          titulo: "Simule a conta com a geração compartilhada",
           descricao: "Informe seu consumo médio mensal, tipo de ligação e COSIP para visualizar a faixa de desconto e a economia estimada de imediato."
         },
         {
@@ -1023,21 +1023,21 @@
         {
           passo: "3",
           titulo: "Receba créditos mensais e economize",
-          descricao: "A energia gerada em nossa usina própria entra como compensação de créditos na sua fatura Copel, reduzindo o total pago todos os meses."
+          descricao: "A energia gerada em nossa usina própria entra como compensação de créditos na sua fatura de energia elétrica, reduzindo o total pago todos os meses."
         }
       ],
       faq: [
         {
           pergunta: "Preciso instalar placas solares ou fazer obras no meu imóvel?",
-          resposta: "Não. Na geração compartilhada da Associação Elos Solar, toda a energia é produzida em nossa usina solar própria e injetada na rede da Copel. Os créditos são alocados diretamente na sua unidade consumidora, sem obras, sem instalação de placas e sem manutenção para você."
+          resposta: "Não. Na geração compartilhada da Associação Elos Solar, toda a energia é produzida em nossa usina solar própria e injetada na rede da distribuidora. Os créditos são alocados diretamente na sua unidade consumidora, sem obras, sem instalação de placas e sem manutenção para você."
         },
         {
-          pergunta: "Como funcionam as duas faturas (Copel + cota associativa)?",
-          resposta: "Você continua recebendo a fatura da Copel, porém com valor reduzido graças à compensação de créditos — restando apenas o custo de disponibilidade, a parcela da TUSD Fio B prevista na Lei 14.300/2022, tributos incidentes e a COSIP. Separadamente, você paga a cota associativa à Elos Solar, já com o desconto aplicado sobre os créditos compensados. A soma das duas é menor do que a sua conta atual."
+          pergunta: "Como funcionam as duas faturas (distribuidora + cota associativa)?",
+          resposta: "Você continua recebendo a fatura da distribuidora atual, porém com valor reduzido graças à compensação de créditos — restando apenas o custo de disponibilidade, a parcela da TUSD Fio B prevista na Lei 14.300/2022, tributos incidentes e a COSIP. Separadamente, você paga a cota associativa à Elos Solar, já com o desconto aplicado sobre os créditos compensados. A soma das duas é menor do que a sua conta atual."
         },
         {
           pergunta: "Existe fidelidade ou custo de instalação para participar?",
-          resposta: "Não há custo de instalação nem investimento em equipamentos. A participação ocorre mediante termo associativo transparente, com regras claras de entrada e saída e aviso prévio compatível com os prazos operacionais de realocação de créditos junto à Copel."
+          resposta: "Não há custo de instalação nem investimento em equipamentos. A participação ocorre mediante termo associativo transparente, com regras claras de entrada e saída e aviso prévio compatível com os prazos operacionais de realocação de créditos junto à distribuidora da região do Paraná."
         }
       ]
     };
