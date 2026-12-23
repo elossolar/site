@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Associação Elos Solar — Simulador de Economia Copel GD II</title>
-  <meta name="description" content="Site oficial e simulador de economia em geração compartilhada de energia solar na área da Copel PR (Mandaguaçu e Maringá), conforme a Lei 14.300/2022." />
-  <meta property="og:title" content="Associação Elos Solar — Simulador de Economia Copel GD II" />
+  <title>Associação Elos Solar</title>
+  <meta name="description" content="Site oficial e simulador de economia em geração compartilhada de energia solar na área da distribuidora no PR (Mandaguaçu e Maringá), conforme a Lei 14.300/2022." />
+  <meta property="og:title" content="Associação Elos Solar" />
   <meta property="og:description" content="Economize na fatura da Copel por meio de geração compartilhada em usina solar própria, sem instalar placas nem fazer obras. Atendimento em Mandaguaçu e Maringá." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -238,7 +238,7 @@
           <div class="lg:col-span-7">
             <!-- [MOCK-BIND: hero_titulo] -->
             <h1 id="bind-hero-titulo" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B4329] leading-tight tracking-tight">
-              Economize na sua conta de luz da Copel sem instalar placas
+              Economize na sua conta de luz sem instalar placas
             </h1>
 
             <!-- [MOCK-BIND: hero_subtitulo] -->
@@ -401,7 +401,7 @@
                   </button>
                 </div>
                 <div>
-                  <h3 class="text-lg font-bold text-floresta">Dados da sua fatura Copel</h3>
+                  <h3 class="text-lg font-bold text-floresta">Dados da sua fatura de luz</h3>
                   <p class="mt-1 text-sm text-[#5C6670]">Preencha os campos abaixo conforme sua conta de energia mais recente para gerar sua estimativa.</p>
                 </div>
               </div>
@@ -417,7 +417,7 @@
                   class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4CEBE] bg-white text-sm sm:text-base text-[#1F2933] focus:border-floresta transition-colors"
                 ></select>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura Copel: endereço da unidade consumidora no cabeçalho.
+                  Onde olhar na sua fatura de energia: endereço da unidade consumidora no cabeçalho.
                 </p>
               </div>
 
@@ -459,7 +459,7 @@
                   </button>
                 </div>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura Copel: quadro "Dados da Unidade / Classificação" (Monofásico, Bifásico ou Trifásico).
+                  Onde olhar na sua fatura de energia: quadro "Dados da Unidade / Classificação" (Monofásico, Bifásico ou Trifásico).
                 </p>
               </fieldset>
 
@@ -502,7 +502,7 @@
                   <span>8.000 kWh</span>
                 </div>
                 <p class="mt-2 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura Copel: "Consumo Faturado (kWh)" ou a média do gráfico de histórico dos últimos 12 meses.
+                  Onde olhar na sua fatura de energia: "Consumo Faturado (kWh)" ou a média do gráfico de histórico dos últimos 12 meses.
                 </p>
               </div>
 
@@ -524,18 +524,18 @@
                   />
                 </div>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura Copel: item "Contrib. Ilum. Pública — Município" na tabela de valores faturados.
+                  Onde olhar na sua fatura de energia: item "Contrib. Ilum. Pública — Município" na tabela de valores faturados.
                 </p>
               </div>
 
               <!-- Detalhes Técnicos Transparentes (Recolhível) -->
               <details class="pt-4 border-t border-borda text-xs text-[#4B5563]">
                 <summary class="cursor-pointer font-semibold text-floresta select-none hover:underline underline-offset-2">
-                  Ver parâmetros tarifários Copel GD II aplicados
+                  Ver parâmetros tarifários da distribuidora GD II aplicados
                 </summary>
                 <dl class="mt-3 space-y-2 pt-2">
                   <div class="flex justify-between gap-2">
-                    <dt>Tarifa cheia Copel estimada</dt>
+                    <dt>Tarifa cheia da distribuidora estimada</dt>
                     <dd id="param-tarifa-cheia" class="font-mono tabular-nums font-semibold text-floresta">R$ 0,0000 / kWh</dd>
                   </div>
                   <div class="flex justify-between gap-2">
@@ -601,7 +601,7 @@
                 </div>
                 <div class="mt-4 pt-4 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/90">
                   <span>
-                    Desconto sobre a tarifa cheia Copel:
+                    Desconto sobre a tarifa cheia de energia:
                     <strong id="res-pct-tarifa" class="font-mono tabular-nums text-white ml-1">0,0%</strong>
                   </span>
                   <span aria-hidden="true" class="hidden sm:inline text-white/30">·</span>
@@ -644,7 +644,7 @@
                   <div class="pb-5 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-borda flex flex-col justify-between">
                     <div>
                       <p class="text-xs font-semibold text-[#5C6670]">Cenário Atual (Sem Elos Solar)</p>
-                      <p class="mt-1 text-sm text-[#4B5563]">Fatura integral na Copel (energia + COSIP)</p>
+                      <p class="mt-1 text-sm text-[#4B5563]">Fatura integral na distribuidora (energia + COSIP)</p>
                       <p id="res-conta-atual" class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#374151] font-mono tabular-nums">R$ 0,00</p>
                     </div>
                     <p class="mt-4 text-xs text-[#5C6670]">
@@ -656,7 +656,7 @@
                   <div class="space-y-2.5 text-sm">
                     <p class="text-xs font-semibold text-[#2E7D32]">Com a Associação Elos Solar</p>
                     <div class="flex items-center justify-between gap-3">
-                      <span class="text-[#4B5563]">Nova fatura residual Copel</span>
+                      <span class="text-[#4B5563]">Nova fatura residual da distribuidora</span>
                       <span id="res-residual-copel" class="font-mono tabular-nums font-semibold text-[#1F2933]">R$ 0,00</span>
                     </div>
                     <div class="flex items-center justify-between gap-3">
@@ -805,7 +805,7 @@
                     class="mt-0.5 w-5 h-5 rounded border-[#D4CEBE] text-floresta focus:ring-floresta accent-[#194726]"
                   />
                   <span class="text-sm text-[#374151]">
-                    Incluir automaticamente o resumo da minha simulação Copel GD II na mensagem.
+                    Incluir automaticamente o resumo da minha simulação da distribuidora GD II na mensagem.
                   </span>
                 </label>
                 <p id="contato-previa-resumo" class="mt-2 ml-8 text-xs text-[#5C6670] font-mono tabular-nums"></p>
@@ -935,7 +935,7 @@
           <ul class="space-y-2 text-white/80">
             <li><a href="area-cliente.html" data-pagina="areaCliente" class="hover:text-white hover:underline underline-offset-4">Área do Cliente</a></li>
             <li><a href="seja-cliente.html" data-pagina="sejaCliente" class="hover:text-white hover:underline underline-offset-4">Seja um Cliente</a></li>
-            <li><a href="#simulador" class="hover:text-white hover:underline underline-offset-4">Simulador Copel GD II</a></li>
+            <li><a href="#simulador" class="hover:text-white hover:underline underline-offset-4">Simulador de energia</a></li>
             <li><a href="#como-funciona" class="hover:text-white hover:underline underline-offset-4">Como Funciona</a></li>
             <li><a href="#contato" class="hover:text-white hover:underline underline-offset-4">Fale Conosco</a></li>
           </ul>
@@ -970,9 +970,9 @@
       },
       institucional: {
         nomeAssociacao: "Associação Elos Solar",
-        areaAtendimento: "Mandaguaçu e Maringá — PR · Área de concessão Copel",
-        heroKicker: "Geração Compartilhada · Área Copel PR · Mandaguaçu e Maringá",
-        heroTitulo: "Economize na sua conta de luz da Copel sem instalar placas",
+        areaAtendimento: "Mandaguaçu e Maringá — PR · Área de concessão da distribuidora no Paraná",
+        heroKicker: "Geração Compartilhada · Área PR · Mandaguaçu e Maringá",
+        heroTitulo: "Economize na sua conta de luz sem instalar placas",
         heroSubtitulo: "Geração compartilhada de energia solar em usina própria para Mandaguaçu, Maringá e região, sem obras e sem custo de adesão.",
         heroCtaTexto: "Simular minha economia",
         heroNotaRegulatoria: "Modelo associativo de geração compartilhada regulamentado pela Lei 14.300/2022 (Marco Legal da Geração Distribuída).",
@@ -982,20 +982,20 @@
         portalSejaClienteTitulo: "Seja um Cliente",
         portalSejaClienteDescricao: "Quer economizar na sua conta de luz com energia limpa e sem instalar placas? Preencha seu cadastro para iniciar sua adesão.",
         portalSejaClienteCta: "Seja um Cliente",
-        secaoSimuladorTitulo: "Simulador de Economia — Copel GD II",
+        secaoSimuladorTitulo: "Simulador de Economia",
         secaoSimuladorSubtitulo: "Calcule em segundos quanto você pode economizar em 1 mês, 6 meses, 1 ano e 2 anos já considerando a regra real de transição do Fio B (2026) e impostos da Copel PR.",
         gateTitulo: "Informe seu e-mail para liberar o estimador gratuito",
         gateSubtitulo: "Em um passo rápido você acessa todos os controles do simulador, vê o detalhamento das duas faturas e acompanha o gráfico de economia.",
         gateBotao: "Acessar Estimador Gratuito",
         secaoContatoTitulo: "Gostou da estimativa? Fale com a Elos Solar",
-        secaoContatoSubtitulo: "Envie sua mensagem com o resumo da simulação. Nossa equipe em Mandaguaçu e Maringá analisa sua fatura Copel e orienta o enquadramento da sua cota associativa.",
+        secaoContatoSubtitulo: "Envie sua mensagem com o resumo da simulação. Nossa equipe em Mandaguaçu e Maringá analisa sua fatura de energia e orienta o enquadramento da sua cota associativa.",
         secaoComoFuncionaTitulo: "Como funciona a geração compartilhada na prática",
         secaoComoFuncionaSubtitulo: "Um processo simples, digital e sem alterações na rede elétrica do seu imóvel.",
         secaoFaqTitulo: "Perguntas frequentes",
         secaoFaqSubtitulo: "Respostas diretas sobre a compensação de créditos, faturamento e regras de participação.",
-        rodapeDescricao: "Associação de geração compartilhada de energia solar com usina própria, voltada à transparência e economia acessível para associados na área da Copel PR.",
-        rodapeAvisoLegal: "Aviso legal: Os valores apresentados no simulador são estimativas baseadas nas tarifas vigentes da Copel, tributos estaduais/federais aplicáveis e nas regras de compensação de créditos da Lei 14.300/2022 (GD II). A economia efetiva varia conforme consumo mensal, bandeiras tarifárias, COSIP municipal e eventuais reajustes homologados pela ANEEL.",
-        rodapeCopyright: "© 2026 Associação Elos Solar. Geração compartilhada e compensação de créditos na área da Copel PR."
+        rodapeDescricao: "Associação de geração compartilhada de energia solar com usina própria, voltada à transparência e economia acessível para associados na área da distribuidora de energia no PR.",
+        rodapeAvisoLegal: "Aviso legal: Os valores apresentados no simulador são estimativas baseadas nas tarifas vigentes da distribuidora, tributos estaduais/federais aplicáveis e nas regras de compensação de créditos da Lei 14.300/2022 (GD II). A economia efetiva varia conforme consumo mensal, bandeiras tarifárias, COSIP municipal e eventuais reajustes homologados pela ANEEL.",
+        rodapeCopyright: "© 2026 Associação Elos Solar. Geração compartilhada e compensação de créditos na área da distribuidora no PR."
       },
       tarifasCopelGD2: {
         teSemImpostos: 0.31085,
@@ -1053,32 +1053,32 @@
       comoFunciona: [
         {
           passo: "1",
-          titulo: "Simule sua conta Copel",
+          titulo: "Simule sua conta de energia",
           descricao: "Informe seu consumo médio mensal, tipo de ligação e COSIP para visualizar sua estimativa de economia de imediato."
         },
         {
           passo: "2",
           titulo: "Associe-se sem obras ou placas",
-          descricao: "A adesão é feita de forma simples com sua fatura Copel. Não há instalação de equipamentos, reformas no telhado ou troca de medidor."
+          descricao: "A adesão é feita de forma simples com sua fatura de energia elétrica. Não há instalação de equipamentos, reformas no telhado ou troca de medidor."
         },
         {
           passo: "3",
           titulo: "Receba créditos mensais e economize",
-          descricao: "A energia gerada em nossa usina própria entra como compensação de créditos na sua fatura Copel, reduzindo o total pago todos os meses."
+          descricao: "A energia gerada em nossa usina própria entra como compensação de créditos na sua fatura da distribuidora, reduzindo o total pago todos os meses."
         }
       ],
       faq: [
         {
           pergunta: "Preciso instalar placas solares ou fazer obras no meu imóvel?",
-          resposta: "Não. Na geração compartilhada da Associação Elos Solar, toda a energia é produzida em nossa usina solar própria e injetada na rede da Copel. Os créditos são alocados diretamente na sua unidade consumidora, sem obras, sem instalação de placas e sem manutenção para você."
+          resposta: "Não. Na geração compartilhada da Associação Elos Solar, toda a energia é produzida em nossa usina solar própria e injetada na rede da distribuidora da região do Paraná. Os créditos são alocados diretamente na sua unidade consumidora, sem obras, sem instalação de placas e sem manutenção para você."
         },
         {
-          pergunta: "Como funcionam as duas faturas (Copel + cota associativa)?",
-          resposta: "Você continua recebendo a fatura da Copel, porém com valor reduzido graças à compensação de créditos — restando apenas o custo de disponibilidade, a parcela da TUSD Fio B prevista na Lei 14.300/2022, tributos incidentes e a COSIP. Separadamente, você paga a cota associativa à Elos Solar, já com o benefício associativo aplicado sobre os créditos compensados. A soma das duas é menor do que a sua conta atual."
+          pergunta: "Como funcionam as duas faturas (distribuidora + cota associativa)?",
+          resposta: "Você continua recebendo a fatura da distribuidora de energia, porém com valor reduzido graças à compensação de créditos — restando apenas o custo de disponibilidade, a parcela da TUSD Fio B prevista na Lei 14.300/2022, tributos incidentes e a COSIP. Separadamente, você paga a cota associativa à Elos Solar, já com o benefício associativo aplicado sobre os créditos compensados. A soma das duas é menor do que a sua conta atual."
         },
         {
           pergunta: "Existe fidelidade ou custo de instalação para participar?",
-          resposta: "Não há custo de instalação nem investimento em equipamentos. A participação ocorre mediante termo associativo transparente, com regras claras de entrada e saída e aviso prévio compatível com os prazos operacionais de realocação de créditos junto à Copel."
+          resposta: "Não há custo de instalação nem investimento em equipamentos. A participação ocorre mediante termo associativo transparente, com regras claras de entrada e saída e aviso prévio compatível com os prazos operacionais de realocação de créditos junto à distribuidora."
         }
       ]
     };
