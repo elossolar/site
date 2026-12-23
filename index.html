@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#194726" />
-  <link rel="icon" type="image/png" href="/assets/aistudio/Gemini_Generated_Image_2769c619610c84c1_53d209f7.png" />
+  <link rel="icon" type="image/png" href="imagens/logo.png" />
 
   <!-- Google Fonts: Plus Jakarta Sans + JetBrains Mono (numerais tabulares) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -151,7 +151,7 @@
       <a href="#topo" class="inline-flex items-center shrink-0 focus-visible:rounded-lg" aria-label="Associação Elos Solar — Início">
         <span class="h-14 overflow-hidden inline-flex items-center">
           <img
-            src="/assets/aistudio/Gemini_Generated_Image_2769c619610c84c1_53d209f7.png"
+            src="imagens/logo.png"
             alt="Associação Elos Solar"
             referrerpolicy="no-referrer"
             class="h-16 w-auto object-contain mix-blend-multiply scale-[1.22] -translate-y-[1px]"
@@ -871,7 +871,7 @@
           <a href="#topo" class="inline-flex items-center focus-visible:outline-white rounded-2xl" aria-label="Voltar ao topo — Associação Elos Solar">
             <span class="h-16 px-4 rounded-2xl bg-creme border border-white/15 overflow-hidden inline-flex items-center justify-center">
               <img
-                src="/assets/aistudio/Gemini_Generated_Image_2769c619610c84c1_53d209f7.png"
+                src="imagens/logo.png"
                 alt="Associação Elos Solar"
                 referrerpolicy="no-referrer"
                 class="h-20 w-auto object-contain mix-blend-multiply scale-[1.18] -translate-y-[1px]"
@@ -931,9 +931,9 @@
     // ==================== [MOCK-DATA-START] ====================
     const MOCK_DATA = {
       integracao: {
-        appsScriptUrl: "",
+        appsScriptUrl: "https://script.google.com/macros/s/AKfycbyTOl7aReM9fgQhqOIGkYiRZtrI6kObTuo6LnptsFxX8uchQr0HBoDqlytvDrUDwUWu/exec",
         emailContato: "associacaoelossolar@gmail.com",
-        logoUrl: "/assets/aistudio/Gemini_Generated_Image_2769c619610c84c1_53d209f7.png"
+        logoUrl: "imagens/logo.png"
       },
       institucional: {
         nomeAssociacao: "Associação Elos Solar",
@@ -1625,26 +1625,19 @@
     // ==================== INTEGRAÇÃO GOOGLE SHEETS (ETAPA 3) ====================
     async function enviarDadosPlanilha(payload) {
       const url = (MOCK_DATA.integracao.appsScriptUrl || "").trim();
-      if (!url) {
-        return { enviado: false, motivo: "url_nao_configurada" };
-      }
+      if (!url) return false;
 
       try {
-        await fetch(url, {
+        const resposta = await fetch(url, {
           method: "POST",
-          mode: "no-cors",
           headers: {
             "Content-Type": "text/plain;charset=utf-8"
           },
-          body: JSON.stringify({
-            ...payload,
-            origem: window.location.href,
-            dataHora: new Date().toISOString()
-          })
+          body: JSON.stringify(payload)
         });
-        return { enviado: true };
+        return resposta.ok;
       } catch (_erro) {
-        return { enviado: false, motivo: "erro_rede" };
+        return false;
       }
     }
 
@@ -1653,36 +1646,44 @@
       if (!url) return;
 
       try {
-        const resposta = await fetch(url, { method: "GET", cache: "no-store" });
+        const resposta = await fetch(url);
         if (!resposta.ok) return;
 
-        const dados = await resposta.json();
-        if (!dados || typeof dados !== "object") return;
+        const json = await resposta.json();
+        if (!json || json.status !== "ok") return;
 
-        // Sobrescreve tarifas de forma segura mantendo MOCK_DATA como fallback
-        if (dados.tarifasCopelGD2 && typeof dados.tarifasCopelGD2 === "object") {
-          Object.assign(MOCK_DATA.tarifasCopelGD2, dados.tarifasCopelGD2);
-          if (dados.tarifasCopelGD2.disponibilidade && typeof dados.tarifasCopelGD2.disponibilidade === "object") {
-            Object.assign(MOCK_DATA.tarifasCopelGD2.disponibilidade, dados.tarifasCopelGD2.disponibilidade);
+        if (json.tarifasCopelGD2 && typeof json.tarifasCopelGD2 === "object") {
+          const dispAtual = MOCK_DATA.tarifasCopelGD2.disponibilidade;
+          Object.assign(MOCK_DATA.tarifasCopelGD2, json.tarifasCopelGD2);
+          if (json.tarifasCopelGD2.disponibilidade && typeof json.tarifasCopelGD2.disponibilidade === "object") {
+            MOCK_DATA.tarifasCopelGD2.disponibilidade = Object.assign({}, dispAtual, json.tarifasCopelGD2.disponibilidade);
           }
         }
 
-        // Sobrescreve faixas de desconto se array válido
-        if (Array.isArray(dados.faixasDesconto) && dados.faixasDesconto.length > 0) {
-          MOCK_DATA.faixasDesconto = dados.faixasDesconto;
+        if (Array.isArray(json.faixasDesconto) && json.faixasDesconto.length > 0) {
+          MOCK_DATA.faixasDesconto = json.faixasDesconto;
         }
 
-        // Sobrescreve e-mail de contato se fornecido
-        if (dados.integracao && typeof dados.integracao.emailContato === "string" && dados.integracao.emailContato.trim()) {
-          MOCK_DATA.integracao.emailContato = dados.integracao.emailContato.trim();
+        const novoEmail = (json.integracao && typeof json.integracao.emailContato === "string" && json.integracao.emailContato.trim())
+          || (typeof json.emailContato === "string" && json.emailContato.trim())
+          || "";
+
+        if (novoEmail) {
+          MOCK_DATA.integracao.emailContato = novoEmail;
+          ["bind-contato-email-link", "bind-rodape-email"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) {
+              el.textContent = novoEmail;
+              el.href = `mailto:${novoEmail}`;
+            }
+          });
         }
 
-        // Re-renderiza tabela, card de referência e simulador com novos parâmetros
         renderizarCardReferenciaHero();
         renderizarTabelaFaixas();
         atualizarSimulador();
       } catch (_erro) {
-        // Falha silenciosa: mantém MOCK_DATA íntegro sem afetar a experiência do usuário
+        // Falha silenciosa: mantém os valores de fallback de MOCK_DATA
       }
     }
 
@@ -1900,37 +1901,36 @@
 
           const payloadCompleto = {
             tipo: "contato_simulacao",
-            nome,
             email,
+            nome,
             telefone,
-            mensagem,
-            incluirResumo,
-            simulacao: {
-              cidade: appState.cidade,
-              tipoLigacao: r.tipoLigacao,
-              consumoKwh: r.consumo,
-              cosip: r.cosip,
-              faixaNome: r.faixa.nome,
-              descontoKwh: r.descontoKwh,
-              contaAtual: Number(r.contaAtual.toFixed(2)),
-              faturaResidualCopel: Number(r.faturaResidualCopel.toFixed(2)),
-              cotaElos: Number(r.cotaElos.toFixed(2)),
-              totalComElos: Number(r.totalComElos.toFixed(2)),
-              economiaMensal: Number(r.economiaMensal.toFixed(2)),
-              economia1Ano: Number(r.projecoes.economia.a1.toFixed(2)),
-              economia2Anos: Number(r.projecoes.economia.a2.toFixed(2)),
-              pctEconomiaFatura: Number(r.pctEconomiaFatura.toFixed(2))
-            }
+            cidade: appState.cidade,
+            tipoLigacao: r.tipoLigacao,
+            consumoKwh: Number(r.consumo.toFixed(2)),
+            cosip: Number(r.cosip.toFixed(2)),
+            faixaAplicada: r.faixa.nome,
+            descontoKwh: Number(r.descontoKwh.toFixed(2)),
+            economia1Mes: Number(r.projecoes.economia.m1.toFixed(2)),
+            economia6Meses: Number(r.projecoes.economia.m6.toFixed(2)),
+            economia1Ano: Number(r.projecoes.economia.a1.toFixed(2)),
+            economia2Anos: Number(r.projecoes.economia.a2.toFixed(2)),
+            mensagem: incluirResumo && resumoTexto
+              ? (mensagem ? `${mensagem}\n\n${resumoTexto}` : resumoTexto)
+              : mensagem
           };
 
           const btnSubmit = document.getElementById("btn-enviar-contato");
+          const btnTexto = btnSubmit.querySelector("span");
+          const textoOriginalBtn = btnTexto ? btnTexto.textContent : "Enviar Mensagem à Elos Solar";
           btnSubmit.disabled = true;
           btnSubmit.classList.add("opacity-75");
+          if (btnTexto) btnTexto.textContent = "Enviando...";
 
-          const resultadoEnvio = await enviarDadosPlanilha(payloadCompleto);
+          const enviado = await enviarDadosPlanilha(payloadCompleto);
 
           btnSubmit.disabled = false;
           btnSubmit.classList.remove("opacity-75");
+          if (btnTexto) btnTexto.textContent = textoOriginalBtn;
 
           // Monta link mailto com assunto e corpo já preenchidos
           const emailDestino = MOCK_DATA.integracao.emailContato;
@@ -1951,12 +1951,12 @@
           const tituloSucesso = document.getElementById("contato-sucesso-titulo");
           const textoSucesso = document.getElementById("contato-sucesso-texto");
 
-          if (resultadoEnvio.enviado) {
-            tituloSucesso.textContent = "Mensagem registrada com sucesso!";
-            textoSucesso.textContent = `Recebemos seus dados e o resumo da sua simulação. Nossa equipe retornará pelo contato informado. Se preferir agilizar, você também pode abrir o e-mail pronto abaixo.`;
+          if (enviado) {
+            tituloSucesso.textContent = "Mensagem enviada com sucesso!";
+            textoSucesso.textContent = `Recebemos seus dados e o resumo da sua simulação. Nossa equipe retornará pelo contato informado. Se preferir, você também pode abrir o e-mail pronto abaixo.`;
           } else {
-            tituloSucesso.textContent = "Tudo pronto para enviar sua mensagem!";
-            textoSucesso.textContent = `Preparamos seu e-mail para ${emailDestino} com seus dados${incluirResumo ? " e o resumo completo da simulação" : ""}. Clique no botão abaixo para abrir seu aplicativo de e-mail e concluir o envio.`;
+            tituloSucesso.textContent = "Não foi possível enviar automaticamente — use o e-mail pronto";
+            textoSucesso.textContent = `Preparamos seu e-mail para ${emailDestino} com seus dados${incluirResumo ? " e o resumo completo da simulação" : ""}. Clique no botão abaixo para concluir o envio pelo seu aplicativo de e-mail.`;
           }
 
           boxSucesso.classList.remove("hidden");
