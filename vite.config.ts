@@ -35,6 +35,13 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcImagem)) {
             fs.cpSync(srcImagem, distImagem, {recursive: true, force: true});
           }
+          for (const htmlFile of ['area-cliente.html', 'seja-cliente.html']) {
+            const srcHtml = path.resolve(__dirname, htmlFile);
+            const distHtml = path.resolve(distDir, htmlFile);
+            if (fs.existsSync(distDir) && fs.existsSync(srcHtml)) {
+              fs.copyFileSync(srcHtml, distHtml);
+            }
+          }
         },
       },
     ],

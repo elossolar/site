@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Área do Cliente — Associação Elos Solar</title>
+  <meta
+    name="description"
+    content="Portal do associado da Associação Elos Solar em desenvolvimento. Acompanhe em breve seus créditos de geração compartilhada na área da Copel PR."
+  />
+  <meta property="og:title" content="Área do Cliente — Associação Elos Solar" />
+  <meta
+    property="og:description"
+    content="Portal do associado da Associação Elos Solar em desenvolvimento para acompanhamento de compensação de créditos e demonstrativos."
+  />
+
+  <!-- Favicon oficial (Símbolo com maior destaque na aba) -->
+  <link rel="icon" type="image/png" sizes="512x512" href="imagem/simbolo.png" />
+  <link rel="apple-touch-icon" href="imagem/simbolo.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creme: '#FAF8F2',
+            borda: '#E7E2D5',
+            floresta: '#1B4329',
+            folha: '#4CAF50',
+            solar: '#F5A623',
+            campo: '#D97706',
+            'campo-hover': '#B45309',
+            azulSolar: '#1E3A8A'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #FAF8F2;
+      color: #1F2933;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    *:focus-visible {
+      outline: 3px solid #D97706;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#FAF8F2] text-[#1F2933] selection:bg-[#F5A623]/30 selection:text-[#1B4329]">
+  <!-- Link de acessibilidade -->
+  <a
+    href="#conteudo-principal"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#1B4329] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+  >
+    Pular para o conteúdo principal
+  </a>
+
+  <!-- ==================== HEADER SIMPLES ==================== -->
+  <header class="sticky top-0 z-40 h-24 bg-white/95 backdrop-blur-md border-b border-[#E7E2D5]">
+    <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <!-- [MOCK-BIND: imagens.simbolo] -->
+      <a
+        href="index.html"
+        data-rota="inicio"
+        class="inline-flex items-center gap-3 shrink-0 focus-visible:rounded-lg"
+        aria-label="Voltar para a página inicial — Associação Elos Solar"
+      >
+        <img
+          src="imagem/simbolo.png"
+          alt="Símbolo Associação Elos Solar"
+          referrerpolicy="no-referrer"
+          class="h-14 sm:h-16 md:h-20 w-auto object-contain shrink-0"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <svg width="44" height="28" viewBox="0 0 44 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="hidden shrink-0">
+          <rect x="2.5" y="4.5" width="23" height="19" rx="9.5" stroke="#4CAF50" stroke-width="3.6" />
+          <rect x="18.5" y="4.5" width="23" height="19" rx="9.5" stroke="#D97706" stroke-width="3.6" />
+          <path d="M18.5 14C18.5 8.75329 22.7533 4.5 28 4.5H30" stroke="#D97706" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M25.5 14C25.5 19.2467 21.2467 23.5 16 23.5H14" stroke="#4CAF50" stroke-width="3.6" stroke-linecap="round" />
+        </svg>
+        <span class="flex flex-col justify-center">
+          <span class="text-xl md:text-2xl font-extrabold leading-none text-[#1B4329] tracking-tight whitespace-nowrap">ELOS SOLAR</span>
+          <span class="text-xs md:text-sm font-bold tracking-widest uppercase text-[#D97706] mt-0.5 whitespace-nowrap">ASSOCIAÇÃO</span>
+        </span>
+      </a>
+
+      <!-- [MOCK-BIND: rotas.inicio] -->
+      <a
+        href="index.html"
+        data-rota="inicio"
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 py-2 rounded-xl border border-[#E7E2D5] bg-[#FAF8F2] hover:bg-[#1B4329] text-[#1B4329] hover:text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+      >
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+        <!-- [MOCK-BIND: pagina.botaoHeader] -->
+        <span id="bind-botao-header">Voltar ao Início</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main id="conteudo-principal" class="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <section
+      aria-labelledby="bind-titulo"
+      class="w-full bg-white rounded-3xl border border-[#E7E2D5] shadow-sm p-8 sm:p-12 max-w-2xl mx-auto text-center"
+    >
+      <!-- Badge suave em amarelo/laranja -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#F5A623]/15 border border-[#F5A623]/40 text-[#B45309] text-xs sm:text-sm font-bold tracking-wide uppercase">
+        <i data-lucide="hard-hat" class="w-4 h-4 text-[#D97706]" aria-hidden="true"></i>
+        <!-- [MOCK-BIND: pagina.badge] -->
+        <span id="bind-badge">Em Construção</span>
+      </div>
+
+      <!-- Selo institucional discreto + ícone técnico -->
+      <div class="mt-7 flex items-center justify-center gap-4">
+        <!-- [MOCK-BIND: imagens.seloCircular] -->
+        <img
+          src="imagem/selo_circular.png"
+          alt="Selo oficial Associação Elos Solar"
+          referrerpolicy="no-referrer"
+          class="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-full border border-[#E7E2D5] bg-[#FAF8F2] p-1.5"
+          onerror="this.classList.add('hidden');"
+        />
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#4CAF50]/12 border border-[#4CAF50]/25 text-[#1B4329] flex items-center justify-center">
+          <i data-lucide="wrench" class="w-7 h-7 text-[#1B4329]" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <!-- Título -->
+      <!-- [MOCK-BIND: pagina.titulo] -->
+      <h1 id="bind-titulo" class="mt-6 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1B4329] tracking-tight leading-tight">
+        Área do Cliente em Desenvolvimento
+      </h1>
+
+      <!-- Texto objetivo -->
+      <!-- [MOCK-BIND: pagina.descricao] -->
+      <p id="bind-descricao" class="mt-4 text-base sm:text-lg text-[#4B5563] leading-relaxed max-w-xl mx-auto">
+        Em breve, nossos associados poderão acompanhar o histórico de compensação de créditos, demonstrativos de cota associativa e economia acumulada diretamente por aqui.
+      </p>
+
+      <!-- Bloco de atendimento imediato por e-mail -->
+      <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-[#FAF8F2] border border-[#E7E2D5] text-sm sm:text-base text-[#374151]">
+        <!-- [MOCK-BIND: pagina.textoAtendimento] -->
+        <span id="bind-texto-atendimento">Enquanto finalizamos o portal, nosso atendimento segue ativo pelo e-mail:</span>
+        <div class="mt-2">
+          <!-- [MOCK-BIND: contato.email] -->
+          <a
+            id="bind-email-link"
+            href="mailto:associacaoelossolar@gmail.com"
+            class="inline-flex items-center gap-2 font-bold text-[#1B4329] hover:text-[#D97706] underline underline-offset-4 break-all transition-colors"
+          >
+            <i data-lucide="mail" class="w-4 h-4 shrink-0 text-[#4CAF50]" aria-hidden="true"></i>
+            <span id="bind-email-texto">associacaoelossolar@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Ações principais -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <!-- [MOCK-BIND: rotas.inicio] -->
+        <a
+          href="index.html"
+          data-rota="inicio"
+          class="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1B4329] text-[#1B4329] hover:bg-[#1B4329] hover:text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="home" class="w-4 h-4" aria-hidden="true"></i>
+          <!-- [MOCK-BIND: pagina.ctaInicio] -->
+          <span id="bind-cta-inicio">Voltar para a Página Inicial</span>
+        </a>
+
+        <!-- [MOCK-BIND: rotas.simulador] -->
+        <a
+          href="index.html#simulador"
+          data-rota="simulador"
+          class="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shadow-sm"
+        >
+          <i data-lucide="calculator" class="w-4 h-4" aria-hidden="true"></i>
+          <!-- [MOCK-BIND: pagina.ctaSimulador] -->
+          <span id="bind-cta-simulador">Ir para o Simulador</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ COMPACTO ==================== -->
+  <footer class="bg-[#1B4329] text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <!-- [MOCK-BIND: imagens.seloCircular] -->
+        <img
+          src="imagem/selo_circular.png"
+          alt="Selo Associação Elos Solar"
+          referrerpolicy="no-referrer"
+          class="h-11 w-11 rounded-full bg-white p-1 object-contain shrink-0"
+          onerror="this.classList.add('hidden');"
+        />
+        <div>
+          <!-- [MOCK-BIND: institucional.nomeAssociacao] -->
+          <p id="bind-rodape-nome" class="text-sm font-bold tracking-tight text-white">Associação Elos Solar</p>
+          <!-- [MOCK-BIND: institucional.rodapeCopyright] -->
+          <p id="bind-rodape-copyright" class="text-xs text-white/75 mt-0.5">
+            © 2026 Associação Elos Solar · Geração compartilhada na área da Copel PR (Lei 14.300/2022).
+          </p>
+        </div>
+      </div>
+
+      <!-- [MOCK-BIND: contato.email] -->
+      <a
+        id="bind-rodape-email"
+        href="mailto:associacaoelossolar@gmail.com"
+        class="text-xs sm:text-sm font-medium text-[#F5A623] hover:underline underline-offset-4 break-all"
+      >
+        associacaoelossolar@gmail.com
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    // ==================== [MOCK-DATA-START] ====================
+    const MOCK_DATA = {
+      imagens: {
+        simbolo: "imagem/simbolo.png",
+        seloCircular: "imagem/selo_circular.png"
+      },
+      rotas: {
+        inicio: "index.html",
+        simulador: "index.html#simulador"
+      },
+      contato: {
+        email: "associacaoelossolar@gmail.com"
+      },
+      institucional: {
+        nomeAssociacao: "Associação Elos Solar",
+        rodapeCopyright: "© 2026 Associação Elos Solar · Geração compartilhada na área da Copel PR (Lei 14.300/2022)."
+      },
+      pagina: {
+        botaoHeader: "Voltar ao Início",
+        badge: "Em Construção",
+        titulo: "Área do Cliente em Desenvolvimento",
+        descricao: "Em breve, nossos associados poderão acompanhar o histórico de compensação de créditos, demonstrativos de cota associativa e economia acumulada diretamente por aqui.",
+        textoAtendimento: "Enquanto finalizamos o portal, nosso atendimento segue ativo pelo e-mail:",
+        ctaInicio: "Voltar para a Página Inicial",
+        ctaSimulador: "Ir para o Simulador"
+      }
+    };
+    // ===================== [MOCK-DATA-END] =====================
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const bindings = {
+        "bind-botao-header": MOCK_DATA.pagina.botaoHeader,
+        "bind-badge": MOCK_DATA.pagina.badge,
+        "bind-titulo": MOCK_DATA.pagina.titulo,
+        "bind-descricao": MOCK_DATA.pagina.descricao,
+        "bind-texto-atendimento": MOCK_DATA.pagina.textoAtendimento,
+        "bind-cta-inicio": MOCK_DATA.pagina.ctaInicio,
+        "bind-cta-simulador": MOCK_DATA.pagina.ctaSimulador,
+        "bind-email-texto": MOCK_DATA.contato.email,
+        "bind-rodape-nome": MOCK_DATA.institucional.nomeAssociacao,
+        "bind-rodape-copyright": MOCK_DATA.institucional.rodapeCopyright
+      };
+
+      Object.entries(bindings).forEach(([id, texto]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = texto;
+      });
+
+      const emailLink = document.getElementById("bind-email-link");
+      if (emailLink) emailLink.setAttribute("href", `mailto:${MOCK_DATA.contato.email}`);
+
+      const rodapeEmail = document.getElementById("bind-rodape-email");
+      if (rodapeEmail) {
+        rodapeEmail.textContent = MOCK_DATA.contato.email;
+        rodapeEmail.setAttribute("href", `mailto:${MOCK_DATA.contato.email}`);
+      }
+
+      document.querySelectorAll("[data-rota]").forEach((el) => {
+        const chave = el.getAttribute("data-rota");
+        if (chave && MOCK_DATA.rotas[chave]) {
+          el.setAttribute("href", MOCK_DATA.rotas[chave]);
+        }
+      });
+
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
