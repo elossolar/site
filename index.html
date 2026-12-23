@@ -342,7 +342,7 @@
         </div>
 
         <!-- PASSO 1: Gate leve de acesso por e-mail -->
-        <div id="simulador-gate" class="bg-white border border-borda rounded-2xl p-6 sm:p-10 max-w-2xl">
+        <div id="simulador-gate" class="bg-white border border-borda rounded-2xl p-6 sm:p-10 max-w-2xl mx-auto">
           <div class="flex items-start gap-4 mb-6">
             <div class="w-11 h-11 rounded-xl bg-[#FAF8F2] border border-borda flex items-center justify-center shrink-0 text-floresta">
               <i data-lucide="calculator" class="w-5 h-5" aria-hidden="true"></i>
@@ -388,20 +388,26 @@
           </form>
         </div>
 
-        <!-- PASSO 2: Simulador Interativo Copel GD II (desbloqueado após e-mail) -->
+        <!-- PASSO 2 & PASSO 3: Formulário da conta (centralizado no Passo 2; expande para 2 colunas no Passo 3) -->
         <div id="simulador-conteudo" class="hidden space-y-8" aria-live="polite">
-          <!-- Faixa informativa discreta do e-mail liberado -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-borda text-sm text-[#4B5563]">
-            <span>Estimador liberado para <strong id="simulador-email-ativo" class="text-floresta font-semibold"></strong></span>
-            <span class="text-xs text-[#5C6670]">Cálculo atualizado automaticamente em tempo real</span>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- COLUNA ESQUERDA: Controles Guiados da Fatura Copel -->
-            <div class="lg:col-span-5 bg-white border border-borda rounded-2xl p-6 sm:p-7 space-y-6">
-              <div>
-                <h3 class="text-lg font-bold text-floresta">Dados da sua fatura Copel</h3>
-                <p class="mt-1 text-sm text-[#5C6670]">Ajuste os campos abaixo conforme sua conta de energia mais recente.</p>
+          <div id="simulador-layout" class="max-w-xl mx-auto">
+            <!-- COLUNA ESQUERDA: Formulário Guiado da Fatura Copel -->
+            <form id="form-simulador" novalidate class="bg-white border border-borda rounded-2xl p-6 sm:p-7 space-y-6">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borda text-xs text-[#5C6670]">
+                  <span class="truncate">E-mail: <strong id="simulador-email-ativo" class="text-floresta font-semibold"></strong></span>
+                  <button
+                    type="button"
+                    id="btn-alterar-email"
+                    class="font-semibold text-campo hover:text-campo-hover hover:underline underline-offset-2 whitespace-nowrap shrink-0"
+                  >
+                    Alterar e-mail
+                  </button>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-floresta">Dados da sua fatura Copel</h3>
+                  <p class="mt-1 text-sm text-[#5C6670]">Preencha os campos abaixo conforme sua conta de energia mais recente para gerar sua estimativa.</p>
+                </div>
               </div>
 
               <!-- Campo 1: Cidade -->
@@ -550,10 +556,24 @@
                   </div>
                 </dl>
               </details>
-            </div>
 
-            <!-- COLUNA DIREITA: Resultados, Projeções, Transparência e Gráfico -->
-            <div class="lg:col-span-7 space-y-6">
+              <p id="sim-erro" role="alert" class="hidden text-sm font-medium text-[#B91C1C]"></p>
+
+              <!-- Botão CTA Principal do Simulador -->
+              <div class="pt-1">
+                <button
+                  type="submit"
+                  id="btn-calcular-economia"
+                  class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-campo hover:bg-campo-hover text-white font-semibold text-base transition-colors"
+                >
+                  <span id="btn-calcular-economia-texto">Gerar Minha Estimativa</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- COLUNA DIREITA: Resultados, Projeções, Transparência e Gráfico (oculta inicialmente) -->
+            <div id="painel-estimativas" class="hidden lg:col-span-7 space-y-6 opacity-0 transition-opacity duration-300">
               <!-- Aviso amigável para consumo < 500 kWh -->
               <div id="alerta-minimo" role="status" class="hidden bg-[#FFFBF2] border border-[#F5A623] rounded-2xl p-5">
                 <div class="flex items-start gap-3.5">
@@ -682,7 +702,7 @@
     </section>
 
     <!-- ==================== 4. FORMULÁRIO DE MENSAGEM DIRETA (CONVERSÃO) ==================== -->
-    <section id="contato" class="py-14 sm:py-20 border-b border-borda scroll-mt-16">
+    <section id="contato" class="hidden py-14 sm:py-20 border-b border-borda scroll-mt-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <!-- Coluna de Chamada e Canal Direto -->
@@ -1047,7 +1067,8 @@
 
     // Estado interno da aplicação
     const appState = {
-      simuladorDesbloqueado: false,
+      emailLiberado: false,
+      estimativaGerada: false,
       emailUsuario: "",
       cidade: MOCK_DATA.cidadesAtendidas[0],
       tipoLigacao: "bifasico",
@@ -1450,8 +1471,8 @@
       // Atualiza prévia do resumo no formulário de contato
       atualizarPreviaResumoContato();
 
-      // Atualiza gráfico (se desbloqueado e visível)
-      if (appState.simuladorDesbloqueado) {
+      // Atualiza gráfico somente quando o Passo 3 (painel de estimativas) estiver visível
+      if (appState.estimativaGerada) {
         atualizarGrafico(r);
       }
     }
@@ -1478,6 +1499,7 @@
         appState.chartInstance.data.datasets[0].data = dadosSemElos;
         appState.chartInstance.data.datasets[1].data = dadosComElos;
         appState.chartInstance.update();
+        appState.chartInstance.resize();
         return;
       }
 
@@ -1725,7 +1747,7 @@
         if (!el) return;
         el.addEventListener("click", () => {
           setTimeout(() => {
-            const alvo = appState.simuladorDesbloqueado
+            const alvo = appState.emailLiberado
               ? document.getElementById("sim-consumo-input")
               : document.getElementById("gate-email-input");
             if (alvo) alvo.focus({ preventScroll: true });
@@ -1733,10 +1755,22 @@
         });
       });
 
+      // Links de âncora para #contato revelam a seção caso ainda esteja oculta
+      document.querySelectorAll('a[href="#contato"]').forEach((link) => {
+        link.addEventListener("click", () => {
+          const secaoContato = document.getElementById("contato");
+          if (secaoContato) secaoContato.classList.remove("hidden");
+        });
+      });
+
       // PASSO 1: Gate de liberação por e-mail
       const formGate = document.getElementById("form-gate-email");
       const gateInput = document.getElementById("gate-email-input");
       const gateErro = document.getElementById("gate-email-erro");
+      const gateCard = document.getElementById("simulador-gate");
+      const simConteudo = document.getElementById("simulador-conteudo");
+      const emailAtivoEl = document.getElementById("simulador-email-ativo");
+      const btnAlterarEmail = document.getElementById("btn-alterar-email");
 
       if (formGate) {
         formGate.addEventListener("submit", (e) => {
@@ -1756,41 +1790,151 @@
 
           // Salva e-mail no estado e pré-preenche o formulário de contato
           appState.emailUsuario = email;
-          appState.simuladorDesbloqueado = true;
+          appState.emailLiberado = true;
 
           const contatoEmail = document.getElementById("contato-email");
-          if (contatoEmail && !contatoEmail.value) {
+          if (contatoEmail) {
             contatoEmail.value = email;
           }
 
-          const emailAtivoEl = document.getElementById("simulador-email-ativo");
-          if (emailAtivoEl) emailAtivoEl.textContent = email;
+          if (emailAtivoEl) {
+            emailAtivoEl.textContent = email;
+          }
 
-          // Desbloqueia suavemente o simulador
-          document.getElementById("simulador-gate").classList.add("hidden");
-          const simConteudo = document.getElementById("simulador-conteudo");
-          simConteudo.classList.remove("hidden");
-
-          // Envia registro de acesso em segundo plano (se URL configurada)
+          // Envia em segundo plano o acesso inicial ao simulador
           enviarDadosPlanilha({
             tipo: "acesso_simulador",
             email
           });
 
-          // Renderiza resultados e inicializa Chart.js no próximo frame de layout
+          // Oculta Passo 1 e avança para Passo 2 (mantendo Passo 3 oculto até clicar no botão)
+          if (gateCard) gateCard.classList.add("hidden");
+          if (simConteudo) simConteudo.classList.remove("hidden");
+
+          if (appState.estimativaGerada && appState.chartInstance) {
+            requestAnimationFrame(() => appState.chartInstance.resize());
+          } else {
+            const inputCons = document.getElementById("sim-consumo-input");
+            if (inputCons) inputCons.focus({ preventScroll: true });
+          }
+
+          if (typeof lucide !== "undefined") lucide.createIcons();
+        });
+      }
+
+      // Link "Alterar e-mail" no Passo 2/3 para voltar ao Passo 1
+      if (btnAlterarEmail) {
+        btnAlterarEmail.addEventListener("click", () => {
+          if (simConteudo) simConteudo.classList.add("hidden");
+          if (gateCard) gateCard.classList.remove("hidden");
+          if (gateInput) {
+            gateInput.value = appState.emailUsuario || "";
+            gateInput.focus();
+          }
+        });
+      }
+
+      // PASSO 3: Submissão dos Dados da Conta ("Gerar Minha Estimativa" / "Recalcular Estimativa")
+      const formSimulador = document.getElementById("form-simulador");
+      const simErro = document.getElementById("sim-erro");
+      const btnCalcularTexto = document.getElementById("btn-calcular-economia-texto");
+
+      if (formSimulador) {
+        formSimulador.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const consumoVal = Number(document.getElementById("sim-consumo-input").value);
+          const cosipVal = Math.max(0, Number(document.getElementById("sim-cosip").value) || 0);
+
+          if (!Number.isFinite(consumoVal) || consumoVal <= 0) {
+            simErro.textContent = "Por favor, informe um consumo médio mensal maior que zero (em kWh).";
+            simErro.classList.remove("hidden");
+            document.getElementById("sim-consumo-input").focus();
+            return;
+          }
+
+          simErro.classList.add("hidden");
+
+          // Atualiza estado com os valores validados
+          appState.consumoKwh = consumoVal;
+          appState.cosip = cosipVal;
+          appState.cidade = document.getElementById("sim-cidade").value;
+
+          const eraPrimeiraEstimativa = !appState.estimativaGerada;
+          appState.estimativaGerada = true;
+
+          // Executa cálculo completo Copel GD II
+          const r = calcularSimulacao(appState.consumoKwh, appState.tipoLigacao, appState.cosip);
+          appState.ultimoResultado = r;
+
+          // Envia em segundo plano os dados preenchidos + resultados calculados para a planilha
+          enviarDadosPlanilha({
+            tipo: "simulacao_realizada",
+            email: appState.emailUsuario,
+            nome: "[Simulação no Site]",
+            cidade: appState.cidade,
+            tipoLigacao: r.tipoLigacao,
+            consumoKwh: Number(r.consumo.toFixed(2)),
+            cosip: Number(r.cosip.toFixed(2)),
+            faixaAplicada: r.faixa.nome,
+            descontoKwh: Number(r.descontoKwh.toFixed(2)),
+            economia1Mes: Number(r.projecoes.economia.m1.toFixed(2)),
+            economia6Meses: Number(r.projecoes.economia.m6.toFixed(2)),
+            economia1Ano: Number(r.projecoes.economia.a1.toFixed(2)),
+            economia2Anos: Number(r.projecoes.economia.a2.toFixed(2))
+          });
+
+          // Expande o layout para 2 colunas e revela painel de estimativas + seção de contato
+          const layoutEl = document.getElementById("simulador-layout");
+          const painelEstimativas = document.getElementById("painel-estimativas");
+          const secaoContato = document.getElementById("contato");
+
+          if (layoutEl) {
+            layoutEl.classList.remove("max-w-xl", "mx-auto");
+            layoutEl.classList.add("grid", "grid-cols-1", "lg:grid-cols-12", "gap-8", "items-start");
+          }
+
+          formSimulador.classList.add("lg:col-span-5");
+
+          if (painelEstimativas) {
+            painelEstimativas.classList.remove("hidden");
+          }
+
+          if (secaoContato) {
+            secaoContato.classList.remove("hidden");
+          }
+
+          if (btnCalcularTexto) {
+            btnCalcularTexto.textContent = "Recalcular Estimativa";
+          }
+
+          // Renderiza números e gráfico Chart.js dentro de requestAnimationFrame logo após remover hidden
           requestAnimationFrame(() => {
             atualizarSimulador();
+            if (appState.chartInstance) {
+              appState.chartInstance.resize();
+            }
+            if (painelEstimativas) {
+              painelEstimativas.classList.remove("opacity-0");
+              painelEstimativas.classList.add("opacity-100");
+            }
             if (typeof lucide !== "undefined") lucide.createIcons();
+
+            if (eraPrimeiraEstimativa && window.innerWidth < 1024 && painelEstimativas) {
+              painelEstimativas.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
           });
         });
       }
 
-      // PASSO 2: Controles do Simulador
+      // Controles do Simulador (NÃO disparam envio à planilha; atualizam em tempo real apenas quando Passo 3 já estiver aberto)
       const simCidade = document.getElementById("sim-cidade");
       if (simCidade) {
         simCidade.addEventListener("change", (e) => {
           appState.cidade = e.target.value;
-          atualizarPreviaResumoContato();
+          if (appState.estimativaGerada) {
+            atualizarPreviaResumoContato();
+          }
         });
       }
 
@@ -1811,7 +1955,9 @@
             }
           });
 
-          atualizarSimulador();
+          if (appState.estimativaGerada) {
+            atualizarSimulador();
+          }
         });
       });
 
@@ -1824,14 +1970,18 @@
           const val = Math.max(0, Number(e.target.value) || 0);
           appState.consumoKwh = val;
           sliderConsumo.value = String(Math.min(8000, Math.max(200, val)));
-          atualizarSimulador();
+          if (appState.estimativaGerada) {
+            atualizarSimulador();
+          }
         });
 
         sliderConsumo.addEventListener("input", (e) => {
           const val = Number(e.target.value) || 0;
           appState.consumoKwh = val;
           inputConsumo.value = String(val);
-          atualizarSimulador();
+          if (appState.estimativaGerada) {
+            atualizarSimulador();
+          }
         });
       }
 
@@ -1840,7 +1990,9 @@
       if (inputCosip) {
         inputCosip.addEventListener("input", (e) => {
           appState.cosip = Math.max(0, Number(e.target.value) || 0);
-          atualizarSimulador();
+          if (appState.estimativaGerada) {
+            atualizarSimulador();
+          }
         });
       }
 
