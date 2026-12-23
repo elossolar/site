@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Associação Elos Solar </title>
-<meta name="description" content="Site oficial e simulador de economia em geração compartilhada de energia solar no Paraná." />  <meta property="og:title" content="Associação Elos Solar" />
-<meta property="og:description" content="Economize na sua conta de luz por meio de geração compartilhada em usina solar própria, sem instalar placas nem fazer obras. Atendimento em Mandaguaçu, Maringá e região (PR)." />  <meta property="og:type" content="website" />
+  <title>Associação Elos Solar — Simulador de Economia Copel GD II</title>
+  <meta name="description" content="Site oficial e simulador de economia em geração compartilhada de energia solar na área da Copel PR (Mandaguaçu e Maringá), conforme a Lei 14.300/2022." />
+  <meta property="og:title" content="Associação Elos Solar — Simulador de Economia Copel GD II" />
+  <meta property="og:description" content="Economize na fatura da Copel por meio de geração compartilhada em usina solar própria, sem instalar placas nem fazer obras. Atendimento em Mandaguaçu e Maringá." />
+  <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#194726" />
   <link rel="icon" type="image/png" sizes="512x512" href="imagem/simbolo.png" />
@@ -169,10 +171,13 @@
       </a>
 
       <!-- Zona 2: Links de navegação limpos (1 linha) -->
-      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-6 text-sm font-medium text-[#374151]">
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#374151]">
         <a href="#inicio" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Início</a>
         <a href="#como-funciona" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Como Funciona</a>
-        <a href="#faixas" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Faixas de Desconto</a>
+        <!-- [MOCK-BIND: paginas.areaCliente] -->
+        <a href="area-cliente.html" data-pagina="areaCliente" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Área do Cliente</a>
+        <!-- [MOCK-BIND: paginas.sejaCliente] -->
+        <a href="seja-cliente.html" data-pagina="sejaCliente" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Seja um Cliente</a>
         <a href="#simulador" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Simulador</a>
         <a href="#contato" class="hover:text-floresta hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Contato</a>
       </nav>
@@ -204,7 +209,10 @@
       <nav aria-label="Navegação móvel" class="flex flex-col gap-1">
         <a href="#inicio" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Início</a>
         <a href="#como-funciona" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Como Funciona</a>
-        <a href="#faixas" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Faixas de Desconto</a>
+        <!-- [MOCK-BIND: paginas.areaCliente] -->
+        <a href="area-cliente.html" data-pagina="areaCliente" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Área do Cliente</a>
+        <!-- [MOCK-BIND: paginas.sejaCliente] -->
+        <a href="seja-cliente.html" data-pagina="sejaCliente" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Seja um Cliente</a>
         <a href="#simulador" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Simulador</a>
         <a href="#contato" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-floresta hover:bg-creme">Contato</a>
       </nav>
@@ -230,7 +238,7 @@
           <div class="lg:col-span-7">
             <!-- [MOCK-BIND: hero_titulo] -->
             <h1 id="bind-hero-titulo" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B4329] leading-tight tracking-tight">
-              Economize na sua conta de luz sem instalar placas
+              Economize na sua conta de luz da Copel sem instalar placas
             </h1>
 
             <!-- [MOCK-BIND: hero_subtitulo] -->
@@ -258,37 +266,62 @@
       </div>
     </section>
 
-    <!-- ==================== 2. TABELA TRANSPARENTE DE FAIXAS DE DESCONTO ==================== -->
-    <section id="faixas" class="py-14 sm:py-20 border-b border-borda scroll-mt-16">
+    <!-- ==================== 2. PORTAL DO ASSOCIADO & ADESÃO ==================== -->
+    <section id="portal-cliente" class="py-16 bg-white border-t border-b border-[#E7E2D5] scroll-mt-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-8 sm:mb-10">
-          <!-- [MOCK-BIND: institucional.secaoFaixasTitulo] -->
-          <h2 id="bind-faixas-titulo" class="text-2xl sm:text-3xl font-bold text-floresta tracking-tight"></h2>
-          <!-- [MOCK-BIND: institucional.secaoFaixasSubtitulo] -->
-          <p id="bind-faixas-subtitulo" class="mt-3 text-base text-[#4B5563] leading-relaxed"></p>
-        </div>
-
-        <div class="bg-white border border-borda rounded-2xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[640px]">
-              <thead>
-                <tr class="bg-floresta text-white text-xs sm:text-sm font-semibold">
-                  <th scope="col" class="py-4 px-5">Faixa Associativa</th>
-                  <th scope="col" class="py-4 px-5">Consumo Mensal (kWh)</th>
-                  <th scope="col" class="py-4 px-5 text-right">Desconto (R$/kWh)</th>
-                  <th scope="col" class="py-4 px-5 text-right">% sobre Tarifa Cheia Copel</th>
-                  <th scope="col" class="py-4 px-5 text-right">% sobre Crédito GD II</th>
-                </tr>
-              </thead>
-              <!-- [MOCK-BIND: faixasDesconto] -->
-              <tbody id="bind-tabela-faixas" class="divide-y divide-borda text-sm sm:text-base"></tbody>
-            </table>
+        <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <!-- Card 1 — Área do Cliente -->
+          <div class="bg-[#FAF8F2]/60 border border-[#E7E2D5] rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors hover:border-[#1B4329]/30">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#4CAF50]/12 border border-[#4CAF50]/25 text-[#1B4329] flex items-center justify-center mb-5">
+                <i data-lucide="user-check" class="w-6 h-6 text-[#1B4329]" aria-hidden="true"></i>
+              </div>
+              <!-- [MOCK-BIND: portal_area_cliente] -->
+              <h2 id="bind-portal-area-titulo" class="text-xl sm:text-2xl font-bold text-[#1B4329] tracking-tight">
+                Área do Cliente
+              </h2>
+              <p id="bind-portal-area-descricao" class="mt-3 text-sm sm:text-base text-[#4B5563] leading-relaxed">
+                Já faz parte da Associação Elos Solar? Acesse seu portal para acompanhar seus créditos de energia e demonstrativos.
+              </p>
+            </div>
+            <div class="mt-6">
+              <!-- [MOCK-BIND: paginas.areaCliente] -->
+              <a
+                href="area-cliente.html"
+                data-pagina="areaCliente"
+                class="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1B4329] text-[#1B4329] hover:bg-[#1B4329] hover:text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap"
+              >
+                <span id="bind-portal-area-cta">Acessar Área do Cliente</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
 
-          <div class="px-5 py-4 bg-[#FAF8F2]/70 border-t border-borda flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-[#4B5563]">
-            <!-- [MOCK-BIND: institucional.secaoFaixasNota] -->
-            <p id="bind-faixas-nota"></p>
-            <p id="faixas-referencia-tarifa" class="font-mono tabular-nums text-xs text-floresta font-medium whitespace-nowrap"></p>
+          <!-- Card 2 — Seja um Cliente -->
+          <div class="bg-[#FAF8F2]/60 border border-[#E7E2D5] rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors hover:border-[#D97706]/40">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#D97706]/12 border border-[#D97706]/25 text-[#D97706] flex items-center justify-center mb-5">
+                <i data-lucide="file-pen-line" class="w-6 h-6 text-[#D97706]" aria-hidden="true"></i>
+              </div>
+              <!-- [MOCK-BIND: portal_seja_cliente] -->
+              <h2 id="bind-portal-seja-titulo" class="text-xl sm:text-2xl font-bold text-[#1B4329] tracking-tight">
+                Seja um Cliente
+              </h2>
+              <p id="bind-portal-seja-descricao" class="mt-3 text-sm sm:text-base text-[#4B5563] leading-relaxed">
+                Quer economizar na sua conta de luz com energia limpa e sem instalar placas? Preencha seu cadastro para iniciar sua adesão.
+              </p>
+            </div>
+            <div class="mt-6">
+              <!-- [MOCK-BIND: paginas.sejaCliente] -->
+              <a
+                href="seja-cliente.html"
+                data-pagina="sejaCliente"
+                class="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm sm:text-base transition-colors whitespace-nowrap shadow-sm"
+              >
+                <span id="bind-portal-seja-cta">Seja um Cliente</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -384,7 +417,7 @@
                   class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4CEBE] bg-white text-sm sm:text-base text-[#1F2933] focus:border-floresta transition-colors"
                 ></select>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura: endereço da unidade consumidora no cabeçalho.
+                  Onde olhar na sua fatura Copel: endereço da unidade consumidora no cabeçalho.
                 </p>
               </div>
 
@@ -426,7 +459,7 @@
                   </button>
                 </div>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura : quadro "Dados da Unidade / Classificação" (Monofásico, Bifásico ou Trifásico).
+                  Onde olhar na sua fatura Copel: quadro "Dados da Unidade / Classificação" (Monofásico, Bifásico ou Trifásico).
                 </p>
               </fieldset>
 
@@ -469,7 +502,7 @@
                   <span>8.000 kWh</span>
                 </div>
                 <p class="mt-2 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura: "Consumo Faturado (kWh)" ou a média do gráfico de histórico dos últimos 12 meses.
+                  Onde olhar na sua fatura Copel: "Consumo Faturado (kWh)" ou a média do gráfico de histórico dos últimos 12 meses.
                 </p>
               </div>
 
@@ -491,7 +524,7 @@
                   />
                 </div>
                 <p class="mt-1.5 text-xs text-[#5C6670]">
-                  Onde olhar na sua fatura: item "Contrib. Ilum. Pública — Município" na tabela de valores faturados.
+                  Onde olhar na sua fatura Copel: item "Contrib. Ilum. Pública — Município" na tabela de valores faturados.
                 </p>
               </div>
 
@@ -502,7 +535,7 @@
                 </summary>
                 <dl class="mt-3 space-y-2 pt-2">
                   <div class="flex justify-between gap-2">
-                    <dt>Tarifa cheia da companhia de energia estimada</dt>
+                    <dt>Tarifa cheia Copel estimada</dt>
                     <dd id="param-tarifa-cheia" class="font-mono tabular-nums font-semibold text-floresta">R$ 0,0000 / kWh</dd>
                   </div>
                   <div class="flex justify-between gap-2">
@@ -611,7 +644,7 @@
                   <div class="pb-5 md:pb-0 md:pr-6 border-b md:border-b-0 md:border-r border-borda flex flex-col justify-between">
                     <div>
                       <p class="text-xs font-semibold text-[#5C6670]">Cenário Atual (Sem Elos Solar)</p>
-                      <p class="mt-1 text-sm text-[#4B5563]">Fatura integral na distribuidora (energia + COSIP)</p>
+                      <p class="mt-1 text-sm text-[#4B5563]">Fatura integral na Copel (energia + COSIP)</p>
                       <p id="res-conta-atual" class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#374151] font-mono tabular-nums">R$ 0,00</p>
                     </div>
                     <p class="mt-4 text-xs text-[#5C6670]">
@@ -623,7 +656,7 @@
                   <div class="space-y-2.5 text-sm">
                     <p class="text-xs font-semibold text-[#2E7D32]">Com a Associação Elos Solar</p>
                     <div class="flex items-center justify-between gap-3">
-                      <span class="text-[#4B5563]">Nova fatura residual da distribuidora</span>
+                      <span class="text-[#4B5563]">Nova fatura residual Copel</span>
                       <span id="res-residual-copel" class="font-mono tabular-nums font-semibold text-[#1F2933]">R$ 0,00</span>
                     </div>
                     <div class="flex items-center justify-between gap-3">
@@ -772,7 +805,7 @@
                     class="mt-0.5 w-5 h-5 rounded border-[#D4CEBE] text-floresta focus:ring-floresta accent-[#194726]"
                   />
                   <span class="text-sm text-[#374151]">
-                    Incluir automaticamente o resumo da minha simulação da distribuidora GD II na mensagem.
+                    Incluir automaticamente o resumo da minha simulação Copel GD II na mensagem.
                   </span>
                 </label>
                 <p id="contato-previa-resumo" class="mt-2 ml-8 text-xs text-[#5C6670] font-mono tabular-nums"></p>
@@ -900,8 +933,9 @@
         <div class="md:col-span-3 space-y-2.5 text-sm">
           <h3 class="font-semibold text-white">Navegação</h3>
           <ul class="space-y-2 text-white/80">
-            <li><a href="#simulador" class="hover:text-white hover:underline underline-offset-4">Simulador de Geração Compartilhada</a></li>
-            <li><a href="#faixas" class="hover:text-white hover:underline underline-offset-4">Faixas de Desconto</a></li>
+            <li><a href="area-cliente.html" data-pagina="areaCliente" class="hover:text-white hover:underline underline-offset-4">Área do Cliente</a></li>
+            <li><a href="seja-cliente.html" data-pagina="sejaCliente" class="hover:text-white hover:underline underline-offset-4">Seja um Cliente</a></li>
+            <li><a href="#simulador" class="hover:text-white hover:underline underline-offset-4">Simulador Copel GD II</a></li>
             <li><a href="#como-funciona" class="hover:text-white hover:underline underline-offset-4">Como Funciona</a></li>
             <li><a href="#contato" class="hover:text-white hover:underline underline-offset-4">Fale Conosco</a></li>
           </ul>
@@ -930,6 +964,10 @@
         seloCircular: "imagem/selo_circular.png",
         bannerFundo: "imagem/banner_fundo.jpg"
       },
+      paginas: {
+        areaCliente: "area-cliente.html",
+        sejaCliente: "seja-cliente.html"
+      },
       institucional: {
         nomeAssociacao: "Associação Elos Solar",
         areaAtendimento: "Mandaguaçu e Maringá — PR · Área de concessão Copel",
@@ -938,9 +976,12 @@
         heroSubtitulo: "Geração compartilhada de energia solar em usina própria para Mandaguaçu, Maringá e região, sem obras e sem custo de adesão.",
         heroCtaTexto: "Simular minha economia",
         heroNotaRegulatoria: "Modelo associativo de geração compartilhada regulamentado pela Lei 14.300/2022 (Marco Legal da Geração Distribuída).",
-        secaoFaixasTitulo: "Faixas de desconto transparentes na compensação de créditos",
-        secaoFaixasSubtitulo: "O benefício associativo acompanha a sua faixa de consumo mensal na Copel. Sem letras miúdas: confira o desconto por kWh compensável e o reflexo sobre a tarifa cheia e o crédito GD II.",
-        secaoFaixasNota: "Consumo mínimo atual para adesão às faixas de desconto: 500 kWh/mês.",
+        portalAreaClienteTitulo: "Área do Cliente",
+        portalAreaClienteDescricao: "Já faz parte da Associação Elos Solar? Acesse seu portal para acompanhar seus créditos de energia e demonstrativos.",
+        portalAreaClienteCta: "Acessar Área do Cliente",
+        portalSejaClienteTitulo: "Seja um Cliente",
+        portalSejaClienteDescricao: "Quer economizar na sua conta de luz com energia limpa e sem instalar placas? Preencha seu cadastro para iniciar sua adesão.",
+        portalSejaClienteCta: "Seja um Cliente",
         secaoSimuladorTitulo: "Simulador de Economia — Copel GD II",
         secaoSimuladorSubtitulo: "Calcule em segundos quanto você pode economizar em 1 mês, 6 meses, 1 ano e 2 anos já considerando a regra real de transição do Fio B (2026) e impostos da Copel PR.",
         gateTitulo: "Informe seu e-mail para liberar o estimador gratuito",
@@ -1006,14 +1047,14 @@
           numero: "03",
           icone: "sprout",
           titulo: "Do Campo",
-          descricao: "Raízes no campo paranaense e atendimento próximo para residências, propriedades rurais e comércios em Mandaguaçu, Maringá e região no PR."
+          descricao: "Raízes no campo paranaense e atendimento próximo para residências, propriedades rurais e comércios em Mandaguaçu, Maringá e região Copel PR."
         }
       ],
       comoFunciona: [
         {
           passo: "1",
-          titulo: "Simule a conta com a geração compartilhada",
-          descricao: "Informe seu consumo médio mensal, tipo de ligação e COSIP para visualizar a faixa de desconto e a economia estimada de imediato."
+          titulo: "Simule sua conta Copel",
+          descricao: "Informe seu consumo médio mensal, tipo de ligação e COSIP para visualizar sua estimativa de economia de imediato."
         },
         {
           passo: "2",
@@ -1023,21 +1064,21 @@
         {
           passo: "3",
           titulo: "Receba créditos mensais e economize",
-          descricao: "A energia gerada em nossa usina própria entra como compensação de créditos na sua fatura de energia elétrica, reduzindo o total pago todos os meses."
+          descricao: "A energia gerada em nossa usina própria entra como compensação de créditos na sua fatura Copel, reduzindo o total pago todos os meses."
         }
       ],
       faq: [
         {
           pergunta: "Preciso instalar placas solares ou fazer obras no meu imóvel?",
-          resposta: "Não. Na geração compartilhada da Associação Elos Solar, toda a energia é produzida em nossa usina solar própria e injetada na rede da distribuidora. Os créditos são alocados diretamente na sua unidade consumidora, sem obras, sem instalação de placas e sem manutenção para você."
+          resposta: "Não. Na geração compartilhada da Associação Elos Solar, toda a energia é produzida em nossa usina solar própria e injetada na rede da Copel. Os créditos são alocados diretamente na sua unidade consumidora, sem obras, sem instalação de placas e sem manutenção para você."
         },
         {
-          pergunta: "Como funcionam as duas faturas (distribuidora + cota associativa)?",
-          resposta: "Você continua recebendo a fatura da distribuidora atual, porém com valor reduzido graças à compensação de créditos — restando apenas o custo de disponibilidade, a parcela da TUSD Fio B prevista na Lei 14.300/2022, tributos incidentes e a COSIP. Separadamente, você paga a cota associativa à Elos Solar, já com o desconto aplicado sobre os créditos compensados. A soma das duas é menor do que a sua conta atual."
+          pergunta: "Como funcionam as duas faturas (Copel + cota associativa)?",
+          resposta: "Você continua recebendo a fatura da Copel, porém com valor reduzido graças à compensação de créditos — restando apenas o custo de disponibilidade, a parcela da TUSD Fio B prevista na Lei 14.300/2022, tributos incidentes e a COSIP. Separadamente, você paga a cota associativa à Elos Solar, já com o benefício associativo aplicado sobre os créditos compensados. A soma das duas é menor do que a sua conta atual."
         },
         {
           pergunta: "Existe fidelidade ou custo de instalação para participar?",
-          resposta: "Não há custo de instalação nem investimento em equipamentos. A participação ocorre mediante termo associativo transparente, com regras claras de entrada e saída e aviso prévio compatível com os prazos operacionais de realocação de créditos junto à distribuidora da região do Paraná."
+          resposta: "Não há custo de instalação nem investimento em equipamentos. A participação ocorre mediante termo associativo transparente, com regras claras de entrada e saída e aviso prévio compatível com os prazos operacionais de realocação de créditos junto à Copel."
         }
       ]
     };
@@ -1204,9 +1245,12 @@
         "bind-hero-subtitulo": inst.heroSubtitulo,
         "bind-hero-cta": inst.heroCtaTexto,
         "bind-hero-nota": inst.heroNotaRegulatoria,
-        "bind-faixas-titulo": inst.secaoFaixasTitulo,
-        "bind-faixas-subtitulo": inst.secaoFaixasSubtitulo,
-        "bind-faixas-nota": inst.secaoFaixasNota,
+        "bind-portal-area-titulo": inst.portalAreaClienteTitulo,
+        "bind-portal-area-descricao": inst.portalAreaClienteDescricao,
+        "bind-portal-area-cta": inst.portalAreaClienteCta,
+        "bind-portal-seja-titulo": inst.portalSejaClienteTitulo,
+        "bind-portal-seja-descricao": inst.portalSejaClienteDescricao,
+        "bind-portal-seja-cta": inst.portalSejaClienteCta,
         "bind-simulador-titulo": inst.secaoSimuladorTitulo,
         "bind-simulador-subtitulo": inst.secaoSimuladorSubtitulo,
         "bind-gate-titulo": inst.gateTitulo,
@@ -1229,6 +1273,16 @@
         const el = document.getElementById(id);
         if (el) el.textContent = texto;
       });
+
+      // Atualiza rotas das páginas internas via MOCK_DATA.paginas
+      if (MOCK_DATA.paginas) {
+        document.querySelectorAll("[data-pagina]").forEach((link) => {
+          const chave = link.getAttribute("data-pagina");
+          if (chave && MOCK_DATA.paginas[chave]) {
+            link.setAttribute("href", MOCK_DATA.paginas[chave]);
+          }
+        });
+      }
 
       const emailLinks = ["bind-contato-email-link", "bind-rodape-email"];
       emailLinks.forEach((id) => {
@@ -1333,62 +1387,6 @@
             if (icon) icon.classList.toggle("rotate-180", !expanded);
           });
         });
-      }
-
-      renderizarCardReferenciaHero();
-      renderizarTabelaFaixas();
-    }
-
-    function renderizarCardReferenciaHero() {
-      const ref = calcularSimulacao(
-        MOCK_DATA.tarifasCopelGD2.consumoPadraoKwh,
-        "bifasico",
-        MOCK_DATA.tarifasCopelGD2.cosipPadrao
-      );
-
-      const elConsumo = document.getElementById("hero-ref-consumo");
-      const elEcoAno = document.getElementById("hero-ref-economia-ano");
-      const elDescKwh = document.getElementById("hero-ref-desconto-kwh");
-      const elPctFat = document.getElementById("hero-ref-pct-fatura");
-
-      if (elConsumo) elConsumo.textContent = `${fmtInteiro.format(ref.consumo)} kWh/mês`;
-      if (elEcoAno) elEcoAno.textContent = fmtMoeda.format(ref.projecoes.economia.a1);
-      if (elDescKwh) elDescKwh.textContent = `${fmtMoeda.format(ref.descontoKwh)} / kWh`;
-      if (elPctFat) elPctFat.textContent = fmtPct(ref.pctEconomiaFatura);
-    }
-
-    function renderizarTabelaFaixas() {
-      const tbody = document.getElementById("bind-tabela-faixas");
-      const refTarifaEl = document.getElementById("faixas-referencia-tarifa");
-      if (!tbody) return;
-
-      const base = calcularTarifasBase();
-      tbody.innerHTML = "";
-
-      const faixasVisiveis = MOCK_DATA.faixasDesconto.filter((f) => f.descontoKwh > 0);
-      faixasVisiveis.forEach((faixa) => {
-        const pctTarifa = base.tarifaCheia > 0 ? (faixa.descontoKwh / base.tarifaCheia) * 100 : 0;
-        const pctCredito = base.creditoLiquidoGD2 > 0 ? (faixa.descontoKwh / base.creditoLiquidoGD2) * 100 : 0;
-
-        const faixaLabel = faixa.nome.split("(")[0].trim();
-        const intervaloTexto = faixa.max >= 999999
-          ? `Acima de ${fmtInteiro.format(faixa.min - 1)} kWh`
-          : `${fmtInteiro.format(faixa.min)} a ${fmtInteiro.format(faixa.max)} kWh`;
-
-        const tr = document.createElement("tr");
-        tr.className = "hover:bg-creme/60 transition-colors";
-        tr.innerHTML = `
-          <td class="py-4 px-5 font-semibold text-floresta">${faixaLabel}</td>
-          <td class="py-4 px-5 text-[#374151] font-mono tabular-nums">${intervaloTexto}</td>
-          <td class="py-4 px-5 text-right font-mono tabular-nums font-bold text-[#2E7D32]">${fmtMoeda.format(faixa.descontoKwh)}/kWh</td>
-          <td class="py-4 px-5 text-right font-mono tabular-nums font-medium text-[#1F2933]">${fmtPct(pctTarifa)}</td>
-          <td class="py-4 px-5 text-right font-mono tabular-nums font-medium text-[#1F2933]">${fmtPct(pctCredito)}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      if (refTarifaEl) {
-        refTarifaEl.textContent = `Ref.: Tarifa cheia ${fmtMoeda4.format(base.tarifaCheia)}/kWh · Crédito GD II ${fmtMoeda4.format(base.creditoLiquidoGD2)}/kWh`;
       }
     }
 
@@ -1679,8 +1677,6 @@
           });
         }
 
-        renderizarCardReferenciaHero();
-        renderizarTabelaFaixas();
         atualizarSimulador();
       } catch (_erro) {
         // Falha silenciosa: mantém os valores de fallback de MOCK_DATA
